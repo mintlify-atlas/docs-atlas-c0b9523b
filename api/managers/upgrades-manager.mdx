@@ -1,0 +1,138 @@
+---
+title: UpgradesManager
+description: Manage island upgrades and upgrade cost loaders
+---
+
+The `UpgradesManager` handles island upgrades, including registering custom upgrades and upgrade cost loaders.
+
+## Methods
+
+### getUpgrade (By Name)
+
+```java
+Upgrade getUpgrade(String upgradeName)
+```
+
+Get an upgrade by its name.
+
+<ParamField path="upgradeName" type="String" required>
+  The name of the upgrade
+</ParamField>
+
+<ResponseField name="return" type="Upgrade">
+  The upgrade instance or null if not found
+</ResponseField>
+
+### getUpgrade (By Slot)
+
+```java
+Upgrade getUpgrade(int slot)
+```
+
+Get an upgrade by its menu slot.
+
+<ParamField path="slot" type="int" required>
+  The slot of the upgrade
+</ParamField>
+
+<ResponseField name="return" type="Upgrade">
+  The upgrade instance or null if not found
+</ResponseField>
+
+### addUpgrade
+
+```java
+void addUpgrade(Upgrade upgrade)
+```
+
+Add a new upgrade.
+
+<ParamField path="upgrade" type="Upgrade" required>
+  The upgrade to add
+</ParamField>
+
+### getDefaultUpgrade
+
+```java
+Upgrade getDefaultUpgrade()
+```
+
+Get an upgrade object that contains all the default values from config.
+
+<ResponseField name="return" type="Upgrade">
+  The default upgrade configuration
+</ResponseField>
+
+### isUpgrade
+
+```java
+boolean isUpgrade(String upgradeName)
+```
+
+Check whether or not an upgrade with the provided name exists or not.
+
+<ParamField path="upgradeName" type="String" required>
+  The name to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if the upgrade exists, false otherwise
+</ResponseField>
+
+### getUpgrades
+
+```java
+Collection<Upgrade> getUpgrades()
+```
+
+Get all the upgrades of the plugin.
+
+<ResponseField name="return" type="Collection<Upgrade>">
+  Collection of all upgrades
+</ResponseField>
+
+## Upgrade Cost Loaders
+
+### registerUpgradeCostLoader
+
+```java
+void registerUpgradeCostLoader(String id, UpgradeCostLoader costLoader)
+```
+
+Register custom upgrade cost loader.
+
+<ParamField path="id" type="String" required>
+  The id of the loader
+</ParamField>
+
+<ParamField path="costLoader" type="UpgradeCostLoader" required>
+  The loader you're registering
+</ParamField>
+
+### getUpgradesCostLoaders
+
+```java
+Collection<UpgradeCostLoader> getUpgradesCostLoaders()
+```
+
+Get all registered cost loaders.
+
+<ResponseField name="return" type="Collection<UpgradeCostLoader>">
+  Collection of all registered cost loaders
+</ResponseField>
+
+### getUpgradeCostLoader
+
+```java
+UpgradeCostLoader getUpgradeCostLoader(String id)
+```
+
+Get upgrade cost loader by its id.
+
+<ParamField path="id" type="String" required>
+  The id of the cost loader
+</ParamField>
+
+<ResponseField name="return" type="UpgradeCostLoader">
+  The cost loader or null if not found
+</ResponseField>

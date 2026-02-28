@@ -1,0 +1,610 @@
+---
+title: Island Warps
+description: API for managing island warps and warp categories
+---
+
+The Island Warps API allows you to create, manage, and organize island warps for quick teleportation within islands.
+
+## Creating Warps
+
+### createWarp(String name, Location location, WarpCategory warpCategory)
+
+Create a warp for the island.
+
+<ParamField path="name" type="String" required>
+  The name of the warp
+</ParamField>
+
+<ParamField path="location" type="Location" required>
+  The location of the warp
+</ParamField>
+
+<ParamField path="warpCategory" type="WarpCategory">
+  The category for the warp, or null for no category
+</ParamField>
+
+<ParamField path="returns" type="IslandWarp">
+  The newly created warp
+</ParamField>
+
+```java
+import com.bgsoftware.superiorskyblock.api.island.Island;
+import com.bgsoftware.superiorskyblock.api.island.warps.IslandWarp;
+import org.bukkit.Location;
+
+IslandWarp warp = island.createWarp(
+    "spawn",
+    player.getLocation(),
+    null
+);
+```
+
+### createWarp(String name, WorldInfo worldInfo, WorldPosition position, WarpCategory warpCategory)
+
+Create a warp using WorldInfo and WorldPosition.
+
+<ParamField path="name" type="String" required>
+  The name of the warp
+</ParamField>
+
+<ParamField path="worldInfo" type="WorldInfo" required>
+  The world of the warp
+</ParamField>
+
+<ParamField path="position" type="WorldPosition" required>
+  The position of the warp
+</ParamField>
+
+<ParamField path="warpCategory" type="WarpCategory">
+  The category for the warp, or null for no category
+</ParamField>
+
+<ParamField path="returns" type="IslandWarp">
+  The newly created warp
+</ParamField>
+
+## Managing Warps
+
+### getWarp(String name)
+
+Get a warp by its name.
+
+<ParamField path="name" type="String" required>
+  The name of the warp
+</ParamField>
+
+<ParamField path="returns" type="IslandWarp">
+  The warp, or null if not found
+</ParamField>
+
+```java
+IslandWarp warp = island.getWarp("spawn");
+if (warp != null) {
+    // Warp exists
+}
+```
+
+### getWarp(Location location)
+
+Get a warp at a specific location.
+
+<ParamField path="location" type="Location" required>
+  The location to check
+</ParamField>
+
+<ParamField path="returns" type="IslandWarp">
+  The warp at that location, or null if not found
+</ParamField>
+
+### getIslandWarps()
+
+Get all warps on the island.
+
+<ParamField path="returns" type="Map<String, IslandWarp>">
+  Map of warp names to warp objects
+</ParamField>
+
+```java
+import java.util.Map;
+
+Map<String, IslandWarp> warps = island.getIslandWarps();
+for (Map.Entry<String, IslandWarp> entry : warps.entrySet()) {
+    String name = entry.getKey();
+    IslandWarp warp = entry.getValue();
+    // Process warp
+}
+```
+
+### renameWarp(IslandWarp islandWarp, String newName)
+
+Rename a warp.
+
+<ParamField path="islandWarp" type="IslandWarp" required>
+  The warp to rename
+</ParamField>
+
+<ParamField path="newName" type="String" required>
+  The new name for the warp
+</ParamField>
+
+```java
+IslandWarp warp = island.getWarp("old-name");
+if (warp != null) {
+    island.renameWarp(warp, "new-name");
+}
+```
+
+### deleteWarp(String name)
+
+Delete a warp by name.
+
+<ParamField path="name" type="String" required>
+  The name of the warp to delete
+</ParamField>
+
+```java
+island.deleteWarp("spawn");
+```
+
+### deleteWarp(SuperiorPlayer superiorPlayer, Location location)
+
+Delete a warp at a specific location.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer">
+  The player requesting the operation, or null
+</ParamField>
+
+<ParamField path="location" type="Location" required>
+  The location of the warp to delete
+</ParamField>
+
+## Warp Teleportation
+
+### warpPlayer(SuperiorPlayer superiorPlayer, String warpName)
+
+Teleport a player to a warp.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to teleport
+</ParamField>
+
+<ParamField path="warpName" type="String" required>
+  The name of the warp to teleport to
+</ParamField>
+
+```java
+import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
+
+island.warpPlayer(superiorPlayer, "spawn");
+```
+
+### warpPlayer(SuperiorPlayer superiorPlayer, String warpName, boolean force)
+
+Teleport a player to a warp with force option.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to teleport
+</ParamField>
+
+<ParamField path="warpName" type="String" required>
+  The name of the warp to teleport to
+</ParamField>
+
+<ParamField path="force" type="boolean" required>
+  Whether to force the teleportation
+</ParamField>
+
+```java
+// Force teleport (bypasses checks)
+island.warpPlayer(superiorPlayer, "spawn", true);
+```
+
+## Warp Categories
+
+### createWarpCategory(String name)
+
+Create a new warp category.
+
+<ParamField path="name" type="String" required>
+  The name of the category
+</ParamField>
+
+<ParamField path="returns" type="WarpCategory">
+  The category (new or existing)
+</ParamField>
+
+```java
+import com.bgsoftware.superiorskyblock.api.island.warps.WarpCategory;
+
+WarpCategory category = island.createWarpCategory("public");
+```
+
+### getWarpCategory(String name)
+
+Get a warp category by name.
+
+<ParamField path="name" type="String" required>
+  The name of the category
+</ParamField>
+
+<ParamField path="returns" type="WarpCategory">
+  The category, or null if not found
+</ParamField>
+
+```java
+WarpCategory category = island.getWarpCategory("public");
+```
+
+### getWarpCategory(int slot)
+
+Get a warp category by its slot in the manage menu.
+
+<ParamField path="slot" type="int" required>
+  The menu slot
+</ParamField>
+
+<ParamField path="returns" type="WarpCategory">
+  The category in that slot, or null
+</ParamField>
+
+```java
+WarpCategory category = island.getWarpCategory(10);
+```
+
+### getWarpCategories()
+
+Get all warp categories.
+
+<ParamField path="returns" type="Map<String, WarpCategory>">
+  Map of category names to category objects
+</ParamField>
+
+```java
+Map<String, WarpCategory> categories = island.getWarpCategories();
+for (WarpCategory category : categories.values()) {
+    // Process category
+}
+```
+
+### renameCategory(WarpCategory warpCategory, String newName)
+
+Rename a category.
+
+<ParamField path="warpCategory" type="WarpCategory" required>
+  The category to rename
+</ParamField>
+
+<ParamField path="newName" type="String" required>
+  The new name for the category
+</ParamField>
+
+```java
+WarpCategory category = island.getWarpCategory("old-name");
+if (category != null) {
+    island.renameCategory(category, "new-name");
+}
+```
+
+### deleteCategory(WarpCategory warpCategory)
+
+Delete a category and all its warps.
+
+<ParamField path="warpCategory" type="WarpCategory" required>
+  The category to delete
+</ParamField>
+
+```java
+WarpCategory category = island.getWarpCategory("unused");
+if (category != null) {
+    island.deleteCategory(category); // All warps in this category are deleted too
+}
+```
+
+## IslandWarp Interface
+
+### getIsland()
+
+Get the island this warp belongs to.
+
+<ParamField path="returns" type="Island">
+  The parent island
+</ParamField>
+
+### getName()
+
+Get the name of the warp.
+
+<ParamField path="returns" type="String">
+  The warp name
+</ParamField>
+
+### getLocation()
+
+Get the location of the warp.
+
+<ParamField path="returns" type="Location">
+  The warp location
+</ParamField>
+
+```java
+Location warpLocation = warp.getLocation();
+```
+
+### setLocation(Location location)
+
+Set the location of the warp.
+
+<ParamField path="location" type="Location" required>
+  The new location
+</ParamField>
+
+```java
+warp.setLocation(player.getLocation());
+```
+
+### hasPrivateFlag()
+
+Check if the warp is private or public to visitors.
+
+<ParamField path="returns" type="boolean">
+  True if the warp is private
+</ParamField>
+
+```java
+if (warp.hasPrivateFlag()) {
+    // Only island members can use this warp
+}
+```
+
+### setPrivateFlag(boolean privateFlag)
+
+Set whether the warp is private.
+
+<ParamField path="privateFlag" type="boolean" required>
+  True for private, false for public
+</ParamField>
+
+```java
+warp.setPrivateFlag(true); // Make warp private
+```
+
+### getRawIcon()
+
+Get the icon of the warp without placeholder parsing.
+
+<ParamField path="returns" type="ItemStack">
+  The raw icon, or null if no custom icon
+</ParamField>
+
+### getIcon(SuperiorPlayer superiorPlayer)
+
+Get the icon after parsing placeholders.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer">
+  The player to parse placeholders for, or null
+</ParamField>
+
+<ParamField path="returns" type="ItemStack">
+  The parsed icon, or null if no custom icon
+</ParamField>
+
+```java
+import org.bukkit.inventory.ItemStack;
+
+ItemStack icon = warp.getIcon(superiorPlayer);
+```
+
+### setIcon(ItemStack icon)
+
+Set the icon of the warp.
+
+<ParamField path="icon" type="ItemStack">
+  The icon to set, or null to remove
+</ParamField>
+
+```java
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+
+ItemStack icon = new ItemStack(Material.ENDER_PEARL);
+warp.setIcon(icon);
+```
+
+### getCategory()
+
+Get the category of the warp.
+
+<ParamField path="returns" type="WarpCategory">
+  The warp's category
+</ParamField>
+
+```java
+WarpCategory category = warp.getCategory();
+```
+
+## WarpCategory Interface
+
+### getIsland()
+
+Get the island this category belongs to.
+
+<ParamField path="returns" type="Island">
+  The parent island
+</ParamField>
+
+### getName()
+
+Get the name of the category.
+
+<ParamField path="returns" type="String">
+  The category name
+</ParamField>
+
+### getWarps()
+
+Get all warps in this category.
+
+<ParamField path="returns" type="List<IslandWarp>">
+  List of warps in the category
+</ParamField>
+
+```java
+import java.util.List;
+
+List<IslandWarp> warps = category.getWarps();
+for (IslandWarp warp : warps) {
+    // Process warp
+}
+```
+
+### getSlot()
+
+Get the menu slot of the category.
+
+<ParamField path="returns" type="int">
+  The slot number
+</ParamField>
+
+### setSlot(int slot)
+
+Set the menu slot of the category.
+
+<ParamField path="slot" type="int" required>
+  The slot to set
+</ParamField>
+
+```java
+category.setSlot(10);
+```
+
+### getRawIcon()
+
+Get the icon without placeholder parsing.
+
+<ParamField path="returns" type="ItemStack">
+  The raw icon
+</ParamField>
+
+### getIcon(SuperiorPlayer superiorPlayer)
+
+Get the icon after parsing placeholders.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer">
+  The player to parse placeholders for, or null
+</ParamField>
+
+<ParamField path="returns" type="ItemStack">
+  The parsed icon
+</ParamField>
+
+### setIcon(ItemStack icon)
+
+Set the icon of the category.
+
+<ParamField path="icon" type="ItemStack">
+  The icon to set, or null for default
+</ParamField>
+
+## Example: Warp Management System
+
+```java
+import com.bgsoftware.superiorskyblock.api.island.Island;
+import com.bgsoftware.superiorskyblock.api.island.warps.IslandWarp;
+import com.bgsoftware.superiorskyblock.api.island.warps.WarpCategory;
+import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+
+public class WarpManager {
+    
+    public void createPublicWarp(Island island, String name, Location location) {
+        // Create public category if it doesn't exist
+        WarpCategory publicCategory = island.getWarpCategory("public");
+        if (publicCategory == null) {
+            publicCategory = island.createWarpCategory("public");
+            publicCategory.setSlot(0);
+            publicCategory.setIcon(new ItemStack(Material.EMERALD));
+        }
+        
+        // Create the warp
+        IslandWarp warp = island.createWarp(name, location, publicCategory);
+        warp.setPrivateFlag(false); // Make it public
+        warp.setIcon(new ItemStack(Material.ENDER_PEARL));
+    }
+    
+    public void createPrivateWarp(Island island, String name, Location location) {
+        WarpCategory privateCategory = island.getWarpCategory("private");
+        if (privateCategory == null) {
+            privateCategory = island.createWarpCategory("private");
+            privateCategory.setSlot(1);
+            privateCategory.setIcon(new ItemStack(Material.REDSTONE));
+        }
+        
+        IslandWarp warp = island.createWarp(name, location, privateCategory);
+        warp.setPrivateFlag(true); // Make it private
+    }
+    
+    public void teleportToWarp(Island island, SuperiorPlayer player, String warpName) {
+        IslandWarp warp = island.getWarp(warpName);
+        if (warp == null) {
+            player.asPlayer().sendMessage("Warp not found!");
+            return;
+        }
+        
+        // Check if warp is private and player has permission
+        if (warp.hasPrivateFlag() && !island.isMember(player)) {
+            player.asPlayer().sendMessage("This warp is private!");
+            return;
+        }
+        
+        // Teleport
+        island.warpPlayer(player, warpName);
+    }
+    
+    public void listWarps(Island island, SuperiorPlayer player) {
+        player.asPlayer().sendMessage("=== Island Warps ===");
+        
+        for (WarpCategory category : island.getWarpCategories().values()) {
+            player.asPlayer().sendMessage("Category: " + category.getName());
+            
+            for (IslandWarp warp : category.getWarps()) {
+                String privacy = warp.hasPrivateFlag() ? "Private" : "Public";
+                player.asPlayer().sendMessage("  - " + warp.getName() + " (" + privacy + ")");
+            }
+        }
+    }
+    
+    public void deleteAllWarpsInCategory(Island island, String categoryName) {
+        WarpCategory category = island.getWarpCategory(categoryName);
+        if (category != null) {
+            island.deleteCategory(category);
+        }
+    }
+}
+```
+
+## Warp Limits
+
+Warp limits are managed through the upgrade system:
+
+```java
+// Get current warp limit
+int warpsLimit = island.getWarpsLimit();
+
+// Set warp limit
+island.setWarpsLimit(10);
+
+// Get raw warp limit (set via command)
+int rawLimit = island.getWarpsLimitRaw();
+
+// Check if can create more warps
+if (island.getIslandWarps().size() >= island.getWarpsLimit()) {
+    player.sendMessage("Warp limit reached!");
+}
+```
+
+## Related APIs
+
+- [Island](/api/island/island) - Main Island interface
+- [Island Upgrades](/api/island/island-upgrades) - For warp limit upgrades

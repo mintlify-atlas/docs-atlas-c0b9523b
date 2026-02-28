@@ -1,0 +1,267 @@
+---
+title: MissionsManager
+description: Manage missions and mission categories for players and islands
+---
+
+The `MissionsManager` handles all mission-related operations including retrieving missions, checking completion status, and rewarding players.
+
+## Methods
+
+### getMission
+
+```java
+Mission<?> getMission(String name)
+```
+
+Get a mission by its name.
+
+<ParamField path="name" type="String" required>
+  The name to check
+</ParamField>
+
+<ResponseField name="return" type="Mission<?>">
+  The mission instance or null if not found
+</ResponseField>
+
+### getAllMissions
+
+```java
+List<Mission<?>> getAllMissions()
+```
+
+Get a list of all the missions.
+
+<ResponseField name="return" type="List<Mission<?>>">
+  List of all missions
+</ResponseField>
+
+### getPlayerMissions
+
+```java
+List<Mission<?>> getPlayerMissions()
+```
+
+Get a list of all missions that are player missions.
+
+<ResponseField name="return" type="List<Mission<?>>">
+  List of all player missions
+</ResponseField>
+
+### getIslandMissions
+
+```java
+List<Mission<?>> getIslandMissions()
+```
+
+Get a list of all missions that are island missions.
+
+<ResponseField name="return" type="List<Mission<?>>">
+  List of all island missions
+</ResponseField>
+
+## Mission Categories
+
+### getMissionCategory
+
+```java
+MissionCategory getMissionCategory(String name)
+```
+
+Get a mission category by its name.
+
+<ParamField path="name" type="String" required>
+  The name to check
+</ParamField>
+
+<ResponseField name="return" type="MissionCategory">
+  The mission category or null if not found
+</ResponseField>
+
+### getMissionCategories
+
+```java
+List<MissionCategory> getMissionCategories()
+```
+
+Get all the mission categories.
+
+<ResponseField name="return" type="List<MissionCategory>">
+  List of all mission categories
+</ResponseField>
+
+## Mission Completion Checks
+
+### hasCompleted
+
+```java
+boolean hasCompleted(SuperiorPlayer superiorPlayer, Mission<?> mission)
+```
+
+Check whether or not the player has already completed the mission.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if player has completed, otherwise false
+</ResponseField>
+
+### canComplete
+
+```java
+boolean canComplete(SuperiorPlayer superiorPlayer, Mission<?> mission)
+```
+
+Check whether or not a player can complete a mission.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if player can complete, otherwise false
+</ResponseField>
+
+### canCompleteNoProgress
+
+```java
+boolean canCompleteNoProgress(SuperiorPlayer superiorPlayer, Mission<?> mission)
+```
+
+Check whether or not a player can complete a mission, without considering progress.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if player can complete, otherwise false
+</ResponseField>
+
+### canCompleteAgain
+
+```java
+boolean canCompleteAgain(SuperiorPlayer superiorPlayer, Mission<?> mission)
+```
+
+Check whether or not the player can complete the mission again.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if player can complete again, otherwise false
+</ResponseField>
+
+### hasAllRequiredMissions
+
+```java
+boolean hasAllRequiredMissions(SuperiorPlayer superiorPlayer, Mission<?> mission)
+```
+
+Check whether or not a player has all the required missions to complete a mission.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if player has all required missions, otherwise false
+</ResponseField>
+
+### canPassAllChecks
+
+```java
+boolean canPassAllChecks(SuperiorPlayer superiorPlayer, Mission<?> mission)
+```
+
+Check whether or not a player can pass all the checks to complete a mission.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission to check
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True if player can pass all checks, otherwise false
+</ResponseField>
+
+## Mission Rewards
+
+### rewardMission
+
+```java
+void rewardMission(Mission<?> mission, SuperiorPlayer superiorPlayer, boolean checkAutoReward)
+void rewardMission(Mission<?> mission, SuperiorPlayer superiorPlayer, boolean checkAutoReward, boolean forceReward)
+void rewardMission(Mission<?> mission, SuperiorPlayer superiorPlayer, boolean checkAutoReward, boolean forceReward, @Nullable Consumer<Boolean> result)
+```
+
+Reward a player for completing a specific mission.
+
+<ParamField path="mission" type="Mission<?>" required>
+  The mission that was completed
+</ParamField>
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to reward
+</ParamField>
+
+<ParamField path="checkAutoReward" type="boolean" required>
+  Whether or not the auto reward flag should be checked
+</ParamField>
+
+<ParamField path="forceReward" type="boolean">
+  Should the plugin force the reward to the player (no checks will be ran)
+</ParamField>
+
+<ParamField path="result" type="Consumer<Boolean>">
+  The result of the reward (nullable)
+</ParamField>
+
+## Data Management
+
+### saveMissionsData
+
+```java
+void saveMissionsData()
+```
+
+Save all data related to missions. All the data is saved into a yaml file.
+
+### loadMissionsData
+
+```java
+void loadMissionsData()
+void loadMissionsData(List<Mission<?>> missionsList)
+```
+
+Load all data related to missions. All the data is loaded from a yaml file.
+
+<ParamField path="missionsList" type="List<Mission<?>>">
+  Load data for specific missions only (optional)
+</ParamField>

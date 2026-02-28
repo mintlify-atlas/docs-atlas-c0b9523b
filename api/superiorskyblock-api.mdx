@@ -1,0 +1,266 @@
+---
+title: "SuperiorSkyblockAPI"
+description: "Main API class for accessing SuperiorSkyblock2 managers and utilities"
+---
+
+## Overview
+
+The `SuperiorSkyblockAPI` class is the main entry point for interacting with the SuperiorSkyblock2 plugin. It provides static methods to access various managers, retrieve player and island data, and perform core operations.
+
+## API Version
+
+<ParamField path="getAPIVersion()" type="int">
+  Returns the current API version number. The version changes whenever modifications are made to the API.
+  
+  **Current Version:** 15
+</ParamField>
+
+## General Methods
+
+<ParamField path="getSuperiorSkyblock()" type="SuperiorSkyblock">
+  Returns the plugin instance.
+</ParamField>
+
+## Player Methods
+
+<ParamField path="getPlayer(Player player)" type="SuperiorPlayer">
+  Get the SuperiorPlayer wrapper from a Bukkit Player instance.
+  
+  **Parameters:**
+  - `player` - The Bukkit player object
+  
+  **Returns:** SuperiorPlayer object
+</ParamField>
+
+<ParamField path="getPlayer(String name)" type="@Nullable SuperiorPlayer">
+  Get the SuperiorPlayer object by a player's name.
+  
+  **Parameters:**
+  - `name` - The player's name
+  
+  **Returns:** SuperiorPlayer object, or null if not found
+</ParamField>
+
+<ParamField path="getPlayer(UUID uuid)" type="SuperiorPlayer">
+  Get the SuperiorPlayer object from a player's UUID.
+  
+  **Parameters:**
+  - `uuid` - The player's UUID
+  
+  **Returns:** SuperiorPlayer object, or null if doesn't exist
+</ParamField>
+
+## Island Methods
+
+<ParamField path="createIsland(SuperiorPlayer, String, BigDecimal, Biome, String)" type="void">
+  Create a new island.
+  
+  **Parameters:**
+  - `superiorPlayer` - Owner of the island
+  - `schemName` - The schematic of the island to be pasted
+  - `bonus` - The default island bonus level
+  - `biome` - The default island biome
+  - `islandName` - The island name
+</ParamField>
+
+<ParamField path="createIsland(SuperiorPlayer, String, BigDecimal, Biome, String, boolean)" type="void">
+  Create a new island with offset option.
+  
+  **Parameters:**
+  - `superiorPlayer` - The new owner for the island
+  - `schemName` - The schematic that should be used
+  - `bonus` - A starting worth for the island
+  - `biome` - A starting biome for the island
+  - `islandName` - The name of the new island
+  - `offset` - Should the island have an offset for its values? If disabled, the bonus will be given
+</ParamField>
+
+<ParamField path="createIsland(SuperiorPlayer, String, BigDecimal, BigDecimal, Biome, String, boolean)" type="void">
+  Create a new island with separate worth and level bonuses.
+  
+  **Parameters:**
+  - `superiorPlayer` - The new owner for the island
+  - `schemName` - The schematic that should be used
+  - `bonusWorth` - A starting worth for the island
+  - `bonusLevel` - A starting level for the island
+  - `biome` - A starting biome for the island
+  - `islandName` - The name of the new island
+  - `offset` - Should the island have an offset for its values? If disabled, the bonus will be given
+</ParamField>
+
+<ParamField path="deleteIsland(Island island)" type="void">
+  Delete an island.
+  
+  **Parameters:**
+  - `island` - The island to delete
+</ParamField>
+
+<ParamField path="getIsland(String islandName)" type="@Nullable Island">
+  Get an island by its name.
+  
+  **Parameters:**
+  - `islandName` - The name to check
+  
+  **Returns:** The island with that name, or null if not found
+</ParamField>
+
+<ParamField path="getIslandByUUID(UUID uuid)" type="@Nullable Island">
+  Get an island by its UUID.
+  
+  **Parameters:**
+  - `uuid` - The UUID of the island
+  
+  **Returns:** The island with that UUID, or null if not found
+</ParamField>
+
+<ParamField path="getSpawnIsland()" type="Island">
+  Get the spawn island.
+  
+  **Returns:** The spawn island object
+</ParamField>
+
+<ParamField path="getIslandsWorld(Island, Dimension)" type="@Nullable World">
+  Get the world of an island by the world's dimension.
+  
+  **Parameters:**
+  - `island` - The island to check
+  - `dimension` - The world dimension
+  
+  **Returns:** The world for that dimension, or null if disabled in config
+</ParamField>
+
+<ParamField path="getIslandAt(Location location)" type="@Nullable Island">
+  Get an island at a specific location.
+  
+  **Parameters:**
+  - `location` - The location to check
+  
+  **Returns:** The island at that location, or null if none exists
+</ParamField>
+
+<ParamField path="calcAllIslands()" type="void">
+  Calculate all island worths on the server.
+</ParamField>
+
+## Schematic Methods
+
+<ParamField path="getSchematic(String name)" type="@Nullable Schematic">
+  Get a schematic object by its name.
+  
+  **Parameters:**
+  - `name` - The schematic name
+  
+  **Returns:** The schematic object, or null if not found
+</ParamField>
+
+## Provider Methods
+
+<ParamField path="setSpawnersProvider(SpawnersProvider)" type="void">
+  Set custom spawners provider for the plugin.
+  
+  **Parameters:**
+  - `spawnersProvider` - The spawner provider to set
+</ParamField>
+
+## Command Methods
+
+<ParamField path="registerCommand(SuperiorCommand)" type="void">
+  Register a sub-command.
+  
+  **Parameters:**
+  - `superiorCommand` - The sub command to register
+</ParamField>
+
+## Manager Access Methods
+
+<ParamField path="getGrid()" type="GridManager">
+  Get the grid manager of the core.
+  
+  **Returns:** [GridManager](/api/grid-manager) instance
+</ParamField>
+
+<ParamField path="getPlayers()" type="PlayersManager">
+  Get the players manager of the core.
+  
+  **Returns:** [PlayersManager](/api/players-manager) instance
+</ParamField>
+
+<ParamField path="getSettings()" type="SettingsManager">
+  Get the settings manager of the plugin.
+  
+  **Returns:** [SettingsManager](/api/settings-manager) instance
+</ParamField>
+
+<ParamField path="getStackedBlocks()" type="StackedBlocksManager">
+  Get the stacked-blocks manager of the core.
+</ParamField>
+
+<ParamField path="getBlockValues()" type="BlockValuesManager">
+  Get the blocks manager of the core.
+</ParamField>
+
+<ParamField path="getSchematics()" type="SchematicManager">
+  Get the schematics manager of the core.
+</ParamField>
+
+<ParamField path="getRoles()" type="RolesManager">
+  Get the roles manager of the core.
+</ParamField>
+
+<ParamField path="getMissions()" type="MissionsManager">
+  Get the missions manager of the core.
+</ParamField>
+
+<ParamField path="getMenus()" type="MenusManager">
+  Get the menus manager of the core.
+</ParamField>
+
+<ParamField path="getKeys()" type="KeysManager">
+  Get the keys manager of the core.
+</ParamField>
+
+<ParamField path="getProviders()" type="ProvidersManager">
+  Get the providers manager of the core.
+</ParamField>
+
+<ParamField path="getUpgrades()" type="UpgradesManager">
+  Get the upgrades manager of the core.
+</ParamField>
+
+<ParamField path="getCommands()" type="CommandsManager">
+  Get the commands manager of the core.
+</ParamField>
+
+<ParamField path="getFactory()" type="FactoriesManager">
+  Get the objects factory of the plugin.
+</ParamField>
+
+<ParamField path="getModules()" type="ModulesManager">
+  Get the modules manager of the plugin.
+</ParamField>
+
+## Example Usage
+
+```java
+import com.bgsoftware.superiorskyblock.api.SuperiorSkyblockAPI;
+import com.bgsoftware.superiorskyblock.api.island.Island;
+import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
+import org.bukkit.entity.Player;
+
+public class Example {
+    public void example(Player player) {
+        // Get SuperiorPlayer wrapper
+        SuperiorPlayer superiorPlayer = SuperiorSkyblockAPI.getPlayer(player);
+        
+        // Get player's island
+        Island island = superiorPlayer.getIsland();
+        
+        // Get island at location
+        Island islandAtLoc = SuperiorSkyblockAPI.getIslandAt(player.getLocation());
+        
+        // Access managers
+        GridManager gridManager = SuperiorSkyblockAPI.getGrid();
+        PlayersManager playersManager = SuperiorSkyblockAPI.getPlayers();
+    }
+}
+```

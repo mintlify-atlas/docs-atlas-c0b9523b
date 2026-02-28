@@ -1,0 +1,173 @@
+---
+title: Configuration Overview
+description: Complete guide to configuring SuperiorSkyblock2 including config files, schematics, menus, and permissions
+---
+
+SuperiorSkyblock2 provides a comprehensive configuration system that allows you to customize every aspect of your skyblock server. All configuration files are located in the `plugins/SuperiorSkyblock2/` directory.
+
+## Configuration Files
+
+The plugin uses several YAML configuration files to manage different aspects of the server:
+
+### Main Configuration Files
+
+<CardGroup cols={2}>
+  <Card title="config.yml" icon="gear" href="/configuration/config">
+    Main plugin configuration including database settings, island defaults, world settings, and gameplay features
+  </Card>
+  
+  <Card title="plugin.yml" icon="plug" href="/configuration/permissions">
+    Plugin metadata and permission node definitions for all commands and features
+  </Card>
+  
+  <Card title="Schematics" icon="cube" href="/configuration/schematics">
+    Island schematic files that define the default island layouts players can choose from
+  </Card>
+  
+  <Card title="Menus" icon="grid" href="/configuration/menus">
+    Customizable GUI menus for settings, upgrades, permissions, and more
+  </Card>
+</CardGroup>
+
+### Additional Configuration Files
+
+- **heads.yml** - Skull texture mappings for spawner display in menus
+- **interactables.yml** - Configurable block and entity interactions
+- **safe_blocks.yml** - Blocks that are safe from protection checks
+- **lang/** - Language translation files for multi-language support
+- **block-values/** - Block worth and level values for island calculations
+
+## Configuration Structure
+
+```
+plugins/SuperiorSkyblock2/
+├── config.yml                 # Main configuration
+├── plugin.yml                 # Plugin metadata
+├── heads.yml                  # Spawner skull textures
+├── interactables.yml          # Interaction settings
+├── safe_blocks.yml            # Protected blocks list
+├── schematics/               # Island schematic files
+│   ├── normal.schematic
+│   ├── mycel.schematic
+│   └── desert.schematic
+├── menus/                    # GUI configuration files
+│   ├── settings.yml
+│   ├── permissions.yml
+│   ├── upgrades.yml
+│   └── ...
+├── lang/                     # Language files
+│   ├── en-US.yml
+│   └── ...
+├── modules/                  # Module configurations
+│   ├── missions/
+│   ├── upgrades/
+│   ├── generators/
+│   └── bank/
+└── block-values/            # Block worth definitions
+```
+
+## Key Configuration Sections
+
+<AccordionGroup>
+  <Accordion title="Database Configuration">
+    Configure how SuperiorSkyblock2 stores data:
+    - SQLite for local storage (default)
+    - MySQL/MariaDB for remote database
+    - Automatic backup on startup
+    
+    See [Database Settings](/configuration/config#database) for details.
+  </Accordion>
+
+  <Accordion title="Island Defaults">
+    Set default values for new islands:
+    - Island size and limits
+    - Team and coop limits
+    - Generator rates
+    - Block and entity limits
+    - Island effects
+    
+    See [Default Values](/configuration/config#default-values) for details.
+  </Accordion>
+
+  <Accordion title="World Settings">
+    Configure island worlds:
+    - Enable/disable Normal, Nether, and End dimensions
+    - Custom world names
+    - Biome settings
+    - World difficulty
+    - Dragon fight mechanics
+    
+    See [World Configuration](/configuration/config#worlds) for details.
+  </Accordion>
+
+  <Accordion title="Island Roles & Permissions">
+    Define role hierarchy and permissions:
+    - Guest, Coop, Member, Moderator, Admin, Leader
+    - Custom role permissions
+    - Role weight system
+    - Permission inheritance
+    
+    See [Island Roles](/configuration/config#island-roles) for details.
+  </Accordion>
+</AccordionGroup>
+
+## Best Practices
+
+<Warning>
+  Always backup your configuration files before making changes. Invalid YAML syntax can prevent the plugin from loading.
+</Warning>
+
+<Note>
+  After modifying configuration files, use `/is admin reload` to apply changes without restarting the server. Some settings may require a full restart.
+</Note>
+
+### Configuration Tips
+
+1. **Test changes incrementally** - Make small changes and test them before proceeding
+2. **Use YAML validators** - Ensure your YAML syntax is valid before reloading
+3. **Keep backups** - The plugin automatically backs up the database, but manually backup configs
+4. **Read comments** - Configuration files include helpful comments explaining each option
+5. **Check compatibility** - Some settings require specific Minecraft versions (1.12, 1.13+, 1.16+, etc.)
+
+## Version-Specific Configurations
+
+Many configuration files have version-specific variants:
+
+- **1_12.yml** - Minecraft 1.12 and earlier
+- **1_13.yml** - Minecraft 1.13-1.15
+- **1_16.yml** - Minecraft 1.16-1.19
+- **1_20.yml** - Minecraft 1.20+
+- **1_21.yml** - Minecraft 1.21+
+
+The plugin automatically loads the correct version based on your server.
+
+## Modules Configuration
+
+SuperiorSkyblock2 supports modular features that can be configured independently:
+
+<CardGroup cols={2}>
+  <Card title="Missions" icon="list-check">
+    Configure island missions and challenges for players to complete
+  </Card>
+  
+  <Card title="Upgrades" icon="arrow-up">
+    Define island upgrade tiers and their costs/benefits
+  </Card>
+  
+  <Card title="Generators" icon="fire">
+    Customize cobblestone generator blocks and percentages
+  </Card>
+  
+  <Card title="Bank" icon="bank">
+    Configure island bank limits and transaction settings
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+Explore the detailed configuration guides:
+
+- [Main Config.yml](/configuration/config) - Complete reference for config.yml
+- [Schematics](/configuration/schematics) - Island schematic configuration
+- [Menus](/configuration/menus) - GUI menu customization
+- [Permissions](/configuration/permissions) - Permission nodes reference

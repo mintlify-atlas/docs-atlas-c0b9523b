@@ -1,0 +1,846 @@
+---
+title: Permission Nodes
+description: Complete reference of all SuperiorSkyblock2 permission nodes for commands and features
+---
+
+SuperiorSkyblock2 uses a comprehensive permission system to control access to commands and features. All permissions are defined in `plugin.yml`.
+
+## Permission Structure
+
+Permissions follow a hierarchical structure:
+
+```
+superior.*
+├── superior.island.*
+│   ├── superior.island.create
+│   ├── superior.island.invite
+│   └── ...
+└── superior.admin.*
+    ├── superior.admin.add
+    ├── superior.admin.bypass
+    └── ...
+```
+
+## Wildcard Permissions
+
+<ParamField path="superior.*" type="permission">
+  Grants all admin and island command permissions. **Default: op**
+</ParamField>
+
+<ParamField path="superior.island.*" type="permission">
+  Grants all island command permissions (non-admin)
+</ParamField>
+
+<ParamField path="superior.admin.*" type="permission">
+  Grants all admin command permissions. **Default: op**
+</ParamField>
+
+<ParamField path="superior.island.stacker.*" type="permission">
+  Grants ability to stack all block types
+</ParamField>
+
+## Island Commands
+
+Permissions for regular player island commands:
+
+### Basic Commands
+
+<AccordionGroup>
+  <Accordion title="Island Creation & Management">
+    <ParamField path="superior.island.create" type="permission">
+      Create a new island
+    </ParamField>
+    
+    <ParamField path="superior.island.disband" type="permission">
+      Disband your island permanently
+    </ParamField>
+    
+    <ParamField path="superior.island.name" type="permission">
+      Change the name of your island
+    </ParamField>
+    
+    <ParamField path="superior.island.teleport" type="permission">
+      Teleport to your island
+    </ParamField>
+    
+    <ParamField path="superior.island.setteleport" type="permission">
+      Change the teleport location of your island
+    </ParamField>
+    
+    <ParamField path="superior.island.recalc" type="permission">
+      Re-calculate the island worth and level
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Member Management">
+    <ParamField path="superior.island.invite" type="permission">
+      Invite a player to your island
+    </ParamField>
+    
+    <ParamField path="superior.island.accept" type="permission">
+      Accept an invitation from a player
+    </ParamField>
+    
+    <ParamField path="superior.island.kick" type="permission">
+      Kick a player from your island
+    </ParamField>
+    
+    <ParamField path="superior.island.leave" type="permission">
+      Leave your island
+    </ParamField>
+    
+    <ParamField path="superior.island.promote" type="permission">
+      Promote a member in your island
+    </ParamField>
+    
+    <ParamField path="superior.island.demote" type="permission">
+      Demote a member in your island
+    </ParamField>
+    
+    <ParamField path="superior.island.setrole" type="permission">
+      Change the role of a player in your island
+    </ParamField>
+    
+    <ParamField path="superior.island.transfer" type="permission">
+      Transfer your island's leadership
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Coop System">
+    <ParamField path="superior.island.coop" type="permission">
+      Add a player as a co-op to your island
+    </ParamField>
+    
+    <ParamField path="superior.island.uncoop" type="permission">
+      Remove a player from being a co-op in your island
+    </ParamField>
+    
+    <ParamField path="superior.island.coops" type="permission">
+      Open the coops menu
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Access Control">
+    <ParamField path="superior.island.ban" type="permission">
+      Ban a player from your island
+    </ParamField>
+    
+    <ParamField path="superior.island.pardon" type="permission">
+      Unban a player from your island
+    </ParamField>
+    
+    <ParamField path="superior.island.bans" type="permission">
+      Open the bans menu
+    </ParamField>
+    
+    <ParamField path="superior.island.expel" type="permission">
+      Kick a visitor from your island
+    </ParamField>
+    
+    <ParamField path="superior.island.open" type="permission">
+      Open the island to the public
+    </ParamField>
+    
+    <ParamField path="superior.island.close" type="permission">
+      Close the island to the public
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+### Island Features
+
+<AccordionGroup>
+  <Accordion title="Warps & Visiting">
+    <ParamField path="superior.island.setwarp" type="permission">
+      Create a new island warp
+    </ParamField>
+    
+    <ParamField path="superior.island.delwarp" type="permission">
+      Delete an island warp
+    </ParamField>
+    
+    <ParamField path="superior.island.warp" type="permission">
+      Warp to an island warp
+    </ParamField>
+    
+    <ParamField path="superior.island.warps" type="permission">
+      List of island warps
+    </ParamField>
+    
+    <ParamField path="superior.island.visit" type="permission">
+      Teleport to the visitors location of an island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Island Bank">
+    <ParamField path="superior.island.bank" type="permission">
+      Open the island's bank
+    </ParamField>
+    
+    <ParamField path="superior.island.balance" type="permission">
+      Check the amount of money inside an island's bank
+    </ParamField>
+    
+    <ParamField path="superior.island.deposit" type="permission">
+      Deposit money from your personal account into the island's bank
+    </ParamField>
+    
+    <ParamField path="superior.island.withdraw" type="permission">
+      Withdraw money from your island's bank into your personal account
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Island Settings & Permissions">
+    <ParamField path="superior.island.settings" type="permission">
+      Open the settings menu
+    </ParamField>
+    
+    <ParamField path="superior.island.permissions" type="permission">
+      Get all permissions for an island role
+    </ParamField>
+    
+    <ParamField path="superior.island.biome" type="permission">
+      Change the biome of the island
+    </ParamField>
+    
+    <ParamField path="superior.island.border" type="permission">
+      Change the border color of the islands
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Upgrades & Missions">
+    <ParamField path="superior.island.upgrade" type="permission">
+      Open upgrades panel
+    </ParamField>
+    
+    <ParamField path="superior.island.rankup" type="permission">
+      Level up an upgrade
+    </ParamField>
+    
+    <ParamField path="superior.island.missions" type="permission">
+      Open the missions menu
+    </ParamField>
+    
+    <ParamField path="superior.island.mission" type="permission">
+      Complete a mission
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Island Information">
+    <ParamField path="superior.island.show" type="permission">
+      Get information about an island
+    </ParamField>
+    
+    <ParamField path="superior.island.top" type="permission">
+      Open top islands panel
+    </ParamField>
+    
+    <ParamField path="superior.island.value" type="permission">
+      Get the worth value of a block
+    </ParamField>
+    
+    <ParamField path="superior.island.values" type="permission">
+      Open the values menu
+    </ParamField>
+    
+    <ParamField path="superior.island.counts" type="permission">
+      See block counts in your island
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+### Additional Features
+
+<AccordionGroup>
+  <Accordion title="Island Chest & Storage">
+    <ParamField path="superior.island.chest" type="permission">
+      Open the island's chest
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Ratings">
+    <ParamField path="superior.island.rate" type="permission">
+      Rate an island
+    </ParamField>
+    
+    <ParamField path="superior.island.ratings" type="permission">
+      Show all island ratings
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Communication">
+    <ParamField path="superior.island.teamchat" type="permission">
+      Toggle team chat mode
+    </ParamField>
+    
+    <ParamField path="superior.chat.color" type="permission">
+      Use colors within island chat
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Toggles">
+    <ParamField path="superior.island.toggle" type="permission">
+      Permission to use the /is toggle command
+    </ParamField>
+    
+    <ParamField path="superior.island.toggle.border" type="permission">
+      Toggle island borders
+    </ParamField>
+    
+    <ParamField path="superior.island.toggle.blocks" type="permission">
+      Toggle stacked blocks placements
+    </ParamField>
+    
+    <ParamField path="superior.island.fly" type="permission">
+      Toggle island fly
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Other Commands">
+    <ParamField path="superior.island.help" type="permission">
+      List of all commands
+    </ParamField>
+    
+    <ParamField path="superior.island.lang" type="permission">
+      Change your personal language
+    </ParamField>
+    
+    <ParamField path="superior.island.panel" type="permission">
+      Open island panel
+    </ParamField>
+    
+    <ParamField path="superior.island.visitors" type="permission">
+      Open the visitors menu
+    </ParamField>
+    
+    <ParamField path="superior.island.members" type="permission">
+      Open the members menu
+    </ParamField>
+    
+    <ParamField path="superior.island.team" type="permission">
+      Get information about island members status
+    </ParamField>
+    
+    <ParamField path="superior.island.setdiscord" type="permission">
+      Set the discord of the island for island payouts
+    </ParamField>
+    
+    <ParamField path="superior.island.setpaypal" type="permission">
+      Set the paypal email of the island for island payouts
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+## Admin Commands
+
+Permissions for administrative commands:
+
+### Core Admin Commands
+
+<AccordionGroup>
+  <Accordion title="Basic Admin">
+    <ParamField path="superior.admin" type="permission">
+      Use the admin commands
+    </ParamField>
+    
+    <ParamField path="superior.admin.help" type="permission">
+      List of all admin commands
+    </ParamField>
+    
+    <ParamField path="superior.admin.reload" type="permission">
+      Reload all configurations and tasks of the plugin
+    </ParamField>
+    
+    <ParamField path="superior.admin.stats" type="permission">
+      Show stats about the plugin
+    </ParamField>
+    
+    <ParamField path="superior.admin.modules" type="permission">
+      Manage modules of the plugin
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Bypass & Special">
+    <ParamField path="superior.admin.bypass" type="permission">
+      Toggle bypass mode (ignore island protection)
+    </ParamField>
+    
+    <ParamField path="superior.admin.bypass.warmup" type="permission">
+      Bypass teleport warmup delays
+    </ParamField>
+    
+    <ParamField path="superior.admin.spy" type="permission">
+      Toggle chat spy mode (see all island chat)
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Island Management">
+    <ParamField path="superior.admin.add" type="permission">
+      Add a user to an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.join" type="permission">
+      Join an island without an invitation
+    </ParamField>
+    
+    <ParamField path="superior.admin.kick" type="permission">
+      Kick a player from his island
+    </ParamField>
+    
+    <ParamField path="superior.admin.disband" type="permission">
+      Disband another player's island permanently
+    </ParamField>
+    
+    <ParamField path="superior.admin.purge" type="permission">
+      Purge islands from database
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+### Island Value Modifications
+
+<AccordionGroup>
+  <Accordion title="Size & Limits">
+    <ParamField path="superior.admin.setsize" type="permission">
+      Change another player's island size
+    </ParamField>
+    
+    <ParamField path="superior.admin.addsize" type="permission">
+      Expand another player's island size
+    </ParamField>
+    
+    <ParamField path="superior.admin.setteamlimit" type="permission">
+      Set members limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addteamlimit" type="permission">
+      Increase members limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setcooplimit" type="permission">
+      Set coop players limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addcooplimit" type="permission">
+      Increase coop players limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setwarpslimit" type="permission">
+      Set the warps limit of an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addwarpslimit" type="permission">
+      Increase the warps limit of an island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Block & Entity Limits">
+    <ParamField path="superior.admin.setblocklimit" type="permission">
+      Set block limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addblocklimit" type="permission">
+      Increase block limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.removeblocklimit" type="permission">
+      Remove a block limit for an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setentitylimit" type="permission">
+      Set entity limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addentitylimit" type="permission">
+      Increase entity limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.removeentitylimit" type="permission">
+      Remove an entity limit for an island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Multipliers">
+    <ParamField path="superior.admin.setcropgrowth" type="permission">
+      Set the crop growth multiplier for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addcropgrowth" type="permission">
+      Increase the crop growth multiplier for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setspawnerrates" type="permission">
+      Set the spawner rates multiplier for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addspawnerrates" type="permission">
+      Increase the spawner rates multiplier for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setmobdrops" type="permission">
+      Set the mob drops multiplier for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addmobdrops" type="permission">
+      Increase the mob drops multiplier for another player's island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Bank & Economy">
+    <ParamField path="superior.admin.setbanklimit" type="permission">
+      Set the bank limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addbanklimit" type="permission">
+      Increase the bank limit for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.deposit" type="permission">
+      Deposit money into another player's island bank
+    </ParamField>
+    
+    <ParamField path="superior.admin.withdraw" type="permission">
+      Withdraw money from another player's island bank
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+### Advanced Admin Commands
+
+<AccordionGroup>
+  <Accordion title="Generators & Effects">
+    <ParamField path="superior.admin.setgenerator" type="permission">
+      Change percentage of a material for the cobblestone generator
+    </ParamField>
+    
+    <ParamField path="superior.admin.addgenerator" type="permission">
+      Add percentage of a material for the cobblestone generator
+    </ParamField>
+    
+    <ParamField path="superior.admin.cleargenerator" type="permission">
+      Clear generator rates for a specific island
+    </ParamField>
+    
+    <ParamField path="superior.admin.seteffect" type="permission">
+      Set the island effect level of another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.addeffect" type="permission">
+      Add an island effect for another player's island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Upgrades & Bonuses">
+    <ParamField path="superior.admin.setupgrade" type="permission">
+      Set the level of an upgrade for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.rankup" type="permission">
+      Rankup an upgrade for an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.syncupgrades" type="permission">
+      Sync upgrade values for an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.bonus" type="permission">
+      Grant a bonus to a player
+    </ParamField>
+    
+    <ParamField path="superior.admin.addbonus" type="permission">
+      Add a bonus to a player
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Settings & Permissions">
+    <ParamField path="superior.admin.settings" type="permission">
+      Open the plugin settings editor
+    </ParamField>
+    
+    <ParamField path="superior.admin.setsettings" type="permission">
+      Toggle settings for a specific island
+    </ParamField>
+    
+    <ParamField path="superior.admin.resetsettings" type="permission">
+      Reset all island settings for a specific island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setpermission" type="permission">
+      Set a required role for a permission for all the islands
+    </ParamField>
+    
+    <ParamField path="superior.admin.resetpermissions" type="permission">
+      Reset all island permissions for a specific island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Schematic & World Management">
+    <ParamField path="superior.admin.schematic" type="permission">
+      Create schematics for the plugin
+    </ParamField>
+    
+    <ParamField path="superior.admin.setislandpreview" type="permission">
+      Set the preview location for an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.world" type="permission">
+      Unlock a world for an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.resetworld" type="permission">
+      Reset a world for an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setbiome" type="permission">
+      Set the biome of an island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Other Admin Commands">
+    <ParamField path="superior.admin.name" type="permission">
+      Change the name of an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.show" type="permission">
+      Get information about an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.teleport" type="permission">
+      Teleport to other islands
+    </ParamField>
+    
+    <ParamField path="superior.admin.spawn" type="permission">
+      Teleport to the spawn location
+    </ParamField>
+    
+    <ParamField path="superior.admin.setspawn" type="permission">
+      Set the spawn location of the server
+    </ParamField>
+    
+    <ParamField path="superior.admin.chest" type="permission">
+      Open island's chest of another island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setchestrow" type="permission">
+      Set the chest rows for another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.count" type="permission">
+      Check a block count on a specific island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setblockamount" type="permission">
+      Set the block amount in a specific location
+    </ParamField>
+    
+    <ParamField path="superior.admin.recalc" type="permission">
+      Re-calculate the worth of an island
+    </ParamField>
+    
+    <ParamField path="superior.admin.msg" type="permission">
+      Send a player a message without any prefixes
+    </ParamField>
+    
+    <ParamField path="superior.admin.msgall" type="permission">
+      Send to all island members a message without any prefixes
+    </ParamField>
+    
+    <ParamField path="superior.admin.openmenu" type="permission">
+      Open a custom menu for a player
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+### Island Management (Admin)
+
+<AccordionGroup>
+  <Accordion title="Member & Role Management">
+    <ParamField path="superior.admin.promote" type="permission">
+      Promote a member in another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.demote" type="permission">
+      Demote a member in another player's island
+    </ParamField>
+    
+    <ParamField path="superior.admin.setleader" type="permission">
+      Transfer an island to someone else
+    </ParamField>
+    
+    <ParamField path="superior.admin.setrolelimit" type="permission">
+      Set role limit for another player's island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Island State">
+    <ParamField path="superior.admin.open" type="permission">
+      Open an island to the public
+    </ParamField>
+    
+    <ParamField path="superior.admin.close" type="permission">
+      Close an island to the public
+    </ParamField>
+    
+    <ParamField path="superior.admin.ignore" type="permission">
+      Ignore an island from top islands
+    </ParamField>
+    
+    <ParamField path="superior.admin.unignore" type="permission">
+      Unignore an island from top islands
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Missions & Ratings">
+    <ParamField path="superior.admin.mission" type="permission">
+      Change the status of a mission for a player
+    </ParamField>
+    
+    <ParamField path="superior.admin.setrate" type="permission">
+      Set the rating of another player
+    </ParamField>
+    
+    <ParamField path="superior.admin.removeratings" type="permission">
+      Remove all ratings given by a player
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Warps">
+    <ParamField path="superior.admin.delwarp" type="permission">
+      Delete a warp for an island
+    </ParamField>
+  </Accordion>
+
+  <Accordion title="Fly & Player Management">
+    <ParamField path="superior.admin.fly" type="permission">
+      Toggle island fly for another player
+    </ParamField>
+    
+    <ParamField path="superior.admin.givedisbands" type="permission">
+      Give disbands to a player
+    </ParamField>
+    
+    <ParamField path="superior.admin.setdisbands" type="permission">
+      Set a player's amount of island disbands
+    </ParamField>
+  </Accordion>
+</AccordionGroup>
+
+## Cooldown Bypass Permissions
+
+Bypass specific command cooldowns:
+
+<ParamField path="superior.cooldown.bypass.recalc" type="permission">
+  Bypass the recalculate command cooldown (default: 30 seconds)
+</ParamField>
+
+You can add custom cooldown bypass permissions in config.yml:
+
+```yaml config.yml
+commands-cooldown:
+  recalc:
+    cooldown: 30000
+    bypass-permission: superior.cooldown.bypass.recalc
+```
+
+## Permission Setup Examples
+
+### LuckPerms Examples
+
+```bash
+# Grant all island permissions to default group
+lp group default permission set superior.island.* true
+
+# Grant admin permissions to admin group
+lp group admin permission set superior.admin.* true
+
+# Grant specific schematic access
+lp group vip permission set superior.island.create.mycel true
+
+# Bypass teleport warmup for staff
+lp group staff permission set superior.admin.bypass.warmup true
+```
+
+### PermissionsEx Examples
+
+```yaml
+groups:
+  default:
+    permissions:
+      - superior.island.*
+  
+  vip:
+    permissions:
+      - superior.island.create.mycel
+      - superior.island.create.desert
+  
+  admin:
+    permissions:
+      - superior.admin.*
+      - superior.admin.bypass.warmup
+```
+
+## Custom Schematic Permissions
+
+For custom schematics, the permission format is:
+
+```
+superior.island.create.<schematic-name>
+```
+
+Example:
+```
+superior.island.create.custom
+superior.island.create.advanced
+superior.island.create.premium
+```
+
+<Note>
+  Schematic permissions are automatically checked when players try to select an island type during creation.
+</Note>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Permission Groups">
+    Organize permissions into logical groups:
+    - **Default** - Basic island commands (create, teleport, invite)
+    - **VIP** - Additional features (extra schematics, bypass cooldowns)
+    - **Staff** - Moderation tools (bypass, teleport to islands)
+    - **Admin** - Full admin permissions
+  </Accordion>
+
+  <Accordion title="Wildcard Usage">
+    Use wildcards carefully:
+    - `superior.island.*` is safe for regular players
+    - `superior.admin.*` should only be given to trusted staff
+    - `superior.*` grants full access - use sparingly
+  </Accordion>
+
+  <Accordion title="Testing Permissions">
+    Always test new permission configurations:
+    1. Create a test user with the permissions
+    2. Verify they can/cannot access specific features
+    3. Check for unintended access or restrictions
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<Warning>
+  If players cannot use any island commands, verify they have at least `superior.island.*` permission.
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Permission Not Working">
+    - Check for typos in permission nodes
+    - Verify permission manager is loaded before SuperiorSkyblock2
+    - Use `/lp verbose` (LuckPerms) to debug permission checks
+    - Ensure wildcards are properly configured
+  </Accordion>
+
+  <Accordion title="Bypass Not Working">
+    - Verify player has `superior.admin.bypass` permission
+    - Check if bypass mode is toggled on with `/is admin bypass`
+    - Bypass only works for island protection, not all restrictions
+  </Accordion>
+</AccordionGroup>

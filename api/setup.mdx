@@ -1,0 +1,115 @@
+---
+title: API Setup
+description: Add SuperiorSkyblock2 API to your Maven or Gradle project
+---
+
+## Adding the Dependency
+
+The SuperiorSkyblock2 API is available through BG-Software's Maven repository. Choose your build tool below:
+
+<CodeGroup>
+
+```xml Maven
+<repositories>
+    <repository>
+        <id>bg-repo</id>
+        <url>https://repo.bg-software.com/repository/api/</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.bgsoftware</groupId>
+        <artifactId>SuperiorSkyblockAPI</artifactId>
+        <version>VERSION</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
+```
+
+```groovy Gradle (Groovy)
+repositories {
+    maven { url 'https://repo.bg-software.com/repository/api/' }
+}
+
+dependencies {
+    compileOnly 'com.bgsoftware:SuperiorSkyblockAPI:VERSION'
+}
+```
+
+```kotlin Gradle (Kotlin)
+repositories {
+    maven("https://repo.bg-software.com/repository/api/")
+}
+
+dependencies {
+    compileOnly("com.bgsoftware:SuperiorSkyblockAPI:VERSION")
+}
+```
+
+</CodeGroup>
+
+<Note>
+  Replace `VERSION` with the version of SuperiorSkyblock2 you're targeting. You can find available versions on the [BG-Software repository](https://repo.bg-software.com/).
+</Note>
+
+## Plugin Dependencies
+
+Make sure to declare SuperiorSkyblock2 as a dependency in your `plugin.yml`:
+
+```yaml plugin.yml
+name: YourPlugin
+version: 1.0.0
+main: com.example.yourplugin.YourPlugin
+api-version: 1.13
+depend: [SuperiorSkyblock2]
+```
+
+If SuperiorSkyblock2 is optional for your plugin, use `softdepend` instead:
+
+```yaml plugin.yml
+name: YourPlugin
+version: 1.0.0
+main: com.example.yourplugin.YourPlugin
+api-version: 1.13
+softdepend: [SuperiorSkyblock2]
+```
+
+## Verifying the Setup
+
+<Steps>
+  <Step title="Build your project">
+    Run `mvn clean install` or `gradle build` to ensure dependencies are resolved
+  </Step>
+  <Step title="Check for compilation errors">
+    Make sure all SuperiorSkyblock2 API imports are recognized
+  </Step>
+  <Step title="Test on a server">
+    Deploy your plugin alongside SuperiorSkyblock2 and verify it loads correctly
+  </Step>
+</Steps>
+
+## Common Issues
+
+### ClassNotFoundException
+
+If you get `ClassNotFoundException` at runtime:
+
+- Ensure SuperiorSkyblock2 is installed on your server
+- Verify the dependency scope is set to `provided` or `compileOnly`
+- Check that SuperiorSkyblock2 loads before your plugin (use `depend` in plugin.yml)
+
+### Version Mismatch
+
+If you experience compatibility issues:
+
+- Match your API version with the SuperiorSkyblock2 plugin version on your server
+- Check for deprecation warnings in your code
+- Review the changelog for breaking changes
+
+## Next Steps
+
+Now that you have the API set up, learn how to use it:
+
+- [Basic Usage](/api/basic-usage) - Common patterns and examples
+- [API Introduction](/api/introduction) - Overview of available features

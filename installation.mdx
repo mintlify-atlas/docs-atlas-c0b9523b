@@ -1,0 +1,347 @@
+---
+title: Installation
+description: Complete guide to installing SuperiorSkyblock2 on your Spigot or Paper server
+---
+
+# Installing SuperiorSkyblock2
+
+Get SuperiorSkyblock2 up and running on your Minecraft server in minutes.
+
+## Prerequisites
+
+<Note>
+  **Server Requirements**
+  - Minecraft Server: Spigot or Paper 1.13+
+  - Java: Java 8 or higher
+  - RAM: Minimum 2GB allocated (4GB+ recommended)
+  - Permissions Plugin: Optional (Vault + LuckPerms recommended)
+</Note>
+
+## Installation Steps
+
+<Steps>
+  <Step title="Download SuperiorSkyblock2">
+    Download the latest version of SuperiorSkyblock2:
+    
+    - **Jenkins (Latest Builds)**: [https://hub.bg-software.com/](https://hub.bg-software.com/)
+    - **Spigot Resource Page**: Official releases
+    
+    The plugin file will be named something like `SuperiorSkyblock2-VERSION.jar`.
+  </Step>
+
+  <Step title="Stop Your Server">
+    If your server is running, stop it before installing:
+    
+    ```bash
+    stop
+    ```
+    
+    Wait for the server to fully shut down before proceeding.
+  </Step>
+
+  <Step title="Install the JAR File">
+    Place the downloaded `SuperiorSkyblock2-VERSION.jar` file into your server's `plugins` folder:
+    
+    ```
+    your-server/
+    └── plugins/
+        └── SuperiorSkyblock2-VERSION.jar
+    ```
+  </Step>
+
+  <Step title="Install Dependencies (Optional)">
+    For enhanced functionality, install these optional plugins:
+    
+    **Economy & Permissions**
+    - [Vault](https://www.spigotmc.org/resources/vault.34315/) - Economy API
+    - [LuckPerms](https://luckperms.net/) - Permissions management
+    
+    **Placeholders**
+    - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) - Custom placeholders
+    
+    **Performance & Features**
+    - [FastAsyncWorldEdit](https://www.spigotmc.org/resources/fastasyncworldedit.13932/) - Faster schematic pasting
+    - [WildStacker](https://www.spigotmc.org/resources/wildstacker.60648/) - Entity/block stacking
+    
+    <Note>
+      SuperiorSkyblock2 supports 20+ plugins. See the full list in `plugin.yml` under `class-depends`.
+    </Note>
+  </Step>
+
+  <Step title="Start Your Server">
+    Start your server to generate the default configuration:
+    
+    ```bash
+    java -Xmx4G -jar server.jar
+    ```
+    
+    The plugin will create the following directory structure:
+    
+    ```
+    plugins/SuperiorSkyblock2/
+    ├── config.yml          # Main configuration
+    ├── blockValues.yml     # Block worth values
+    ├── schematics/         # Island schematics
+    ├── lang/               # Language files
+    ├── menus/              # GUI configurations
+    └── modules/            # Module configs
+        ├── bank/
+        ├── generators/
+        ├── missions/
+        └── upgrades/
+    ```
+  </Step>
+
+  <Step title="Verify Installation">
+    Check that the plugin loaded successfully:
+    
+    ```bash
+    plugins
+    ```
+    
+    You should see `SuperiorSkyblock2` in green, indicating it's enabled.
+    
+    Test the main command:
+    
+    ```bash
+    island help
+    ```
+  </Step>
+</Steps>
+
+## Database Configuration
+
+By default, SuperiorSkyblock2 uses SQLite (no setup required). For larger servers, configure MySQL/MariaDB:
+
+<CodeGroup>
+```yaml SQLite (Default)
+database:
+  type: SQLite
+  backup: true
+```
+
+```yaml MySQL/MariaDB
+database:
+  type: MySQL  # or MariaDB
+  backup: true
+  address: 'localhost'
+  port: 3306
+  db-name: 'SuperiorSkyblock'
+  user-name: 'root'
+  password: 'your_password'
+  prefix: 'superiorskyblock_'
+  useSSL: false
+  allowPublicKeyRetrieval: true
+  waitTimeout: 600000
+  maxLifetime: 1800000
+```
+</CodeGroup>
+
+<Warning>
+  **Important**: Always backup your database before switching from SQLite to MySQL/MariaDB. Set `backup: true` to enable automatic backups on startup.
+</Warning>
+
+## Initial Configuration
+
+Edit `config.yml` to customize your server:
+
+### Main Command
+
+Customize the island command and aliases:
+
+```yaml config.yml
+# Set the main command of the plugin
+# Add aliases by separating them with commas
+island-command: 'island,is,islands'
+```
+
+### World Settings
+
+Configure which dimensions are available:
+
+```yaml config.yml
+worlds:
+  default-world: normal  # normal, nether, or the_end
+  world-name: SuperiorWorld
+  
+  normal:
+    enabled: true
+    unlock: true  # Unlocked by default
+    biome: PLAINS
+  
+  nether:
+    enabled: false  # Disabled by default
+    unlock: true
+    biome: NETHER_WASTES
+  
+  end:
+    enabled: false  # Disabled by default
+    unlock: false  # Requires unlock
+    biome: THE_END
+```
+
+### Island Defaults
+
+Set starting values for new islands:
+
+```yaml config.yml
+max-island-size: 200  # Maximum island size
+
+default-values:
+  island-size: 20      # Starting size
+  team-limit: 4        # Max members
+  coop-limit: 8        # Max co-op players
+  warps-limit: 3       # Max warps
+  
+  # Block/entity limits
+  block-limits:
+    HOPPER: 8
+  entity-limits:
+    MINECART: 4
+  
+  # Multipliers
+  crop-growth: 1
+  spawner-rates: 1
+  mob-drops: 1
+  
+  # Cobblestone generator
+  generator:
+    normal:
+      COBBLESTONE: 95
+      COAL_ORE: 5
+```
+
+### Spawn Location
+
+Set the spawn point (where players go when kicked/disbanded):
+
+```yaml config.yml
+spawn:
+  # Format: world, x, y, z, pitch, yaw
+  location: SuperiorWorld, 0, 100, 0, 0, 0
+  protection: true
+  size: 200
+```
+
+<Note>
+  You can set the spawn location in-game using `/is admin setspawn` while standing at the desired location.
+</Note>
+
+## Performance Tuning
+
+Optimize for your server size:
+
+```yaml config.yml
+# Disable redstone on offline islands
+disable-redstone-offline: true
+
+# Automatic block tracking (worth calculation)
+auto-blocks-tracking: true
+
+# Block count save threshold (higher = better performance)
+block-counts-save-threshold: 100
+
+# Auto calculation interval (0 = disabled, recommended)
+calc-interval: 0
+
+# Recalc timeout in seconds
+recalc-task-timeout: 10
+```
+
+## First-Time Setup
+
+<Steps>
+  <Step title="Set Spawn Location">
+    Teleport to your desired spawn point and run:
+    
+    ```bash
+    /is admin setspawn
+    ```
+  </Step>
+
+  <Step title="Create Island Schematics">
+    SuperiorSkyblock2 comes with default schematics. To add custom schematics:
+    
+    1. Build your island template in-game
+    2. Select the area with WorldEdit
+    3. Use `/is admin schematic create <name>`
+    
+    Schematics are saved to `plugins/SuperiorSkyblock2/schematics/`
+  </Step>
+
+  <Step title="Configure Block Values">
+    Edit `blockValues.yml` to set worth values for blocks:
+    
+    ```yaml blockValues.yml
+    DIAMOND_BLOCK:
+      worth: 1000
+      level: 500
+    
+    EMERALD_BLOCK:
+      worth: 2000
+      level: 1000
+    ```
+  </Step>
+
+  <Step title="Test Island Creation">
+    Join your server and create a test island:
+    
+    ```bash
+    /island create MyIsland
+    ```
+    
+    Verify that:
+    - The island generates correctly
+    - You can teleport to it
+    - Commands work as expected
+  </Step>
+
+  <Step title="Reload Configuration">
+    After making changes, reload the plugin:
+    
+    ```bash
+    /is admin reload
+    ```
+    
+    <Warning>
+      Some config changes (like `max-island-size` and `island-command`) require a full server restart.
+    </Warning>
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+### Plugin Won't Load
+
+- **Check Java Version**: SuperiorSkyblock2 requires Java 8+
+- **Check Server Type**: Must be Spigot or Paper 1.13+
+- **Review Console Errors**: Look for missing dependencies or conflicts
+
+### Islands Not Generating
+
+- Verify `worlds.world-name` in config.yml
+- Check that the world exists or can be created
+- Ensure sufficient disk space for world files
+
+### Database Errors
+
+- **SQLite**: Ensure write permissions in the plugin folder
+- **MySQL**: Verify connection details and database exists
+- **Connection Issues**: Check firewall and `useSSL` settings
+
+### Permission Issues
+
+- Install Vault for permission management
+- Grant players `superior.island.*` for all island commands
+- Admins need `superior.admin.*` for admin commands
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start Guide" icon="rocket" href="/quickstart">
+    Learn how to create and manage your first island
+  </Card>
+  <Card title="Configuration Guide" icon="gear" href="/essentials/configuration">
+    Deep dive into advanced configuration options
+  </Card>
+</CardGroup>

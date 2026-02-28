@@ -1,122 +1,150 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "SuperiorSkyblock2",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1E88E5",
+    "light": "#42A5F5",
+    "dark": "#1565C0"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/BG-Software-LLC/SuperiorSkyblock2"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/BG-Software-LLC/SuperiorSkyblock2"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Getting Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/islands",
+              "concepts/players",
+              "concepts/upgrades",
+              "concepts/missions",
+              "concepts/modules"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Configuration",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "configuration/overview",
+              "configuration/config",
+              "configuration/schematics",
+              "configuration/menus",
+              "configuration/permissions"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Features",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "features/island-management",
+              "features/island-bank",
+              "features/island-upgrades",
+              "features/missions-system",
+              "features/warps",
+              "features/roles-permissions",
+              "features/block-stacking",
+              "features/top-islands"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/placeholderapi",
+              "integrations/vault",
+              "integrations/worldedit"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "API Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Getting Started",
             "pages": [
-              "api-reference/introduction"
+              "api/introduction",
+              "api/setup",
+              "api/basic-usage"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Core API",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api/superiorskyblock-api",
+              "api/grid-manager",
+              "api/players-manager",
+              "api/settings-manager"
+            ]
+          },
+          {
+            "group": "Island API",
+            "pages": [
+              "api/island/island",
+              "api/island/island-bank",
+              "api/island/island-permissions",
+              "api/island/island-upgrades",
+              "api/island/island-warps"
+            ]
+          },
+          {
+            "group": "Player API",
+            "pages": [
+              "api/player/superior-player",
+              "api/player/player-roles"
+            ]
+          },
+          {
+            "group": "Managers",
+            "pages": [
+              "api/managers/block-values-manager",
+              "api/managers/commands-manager",
+              "api/managers/menus-manager",
+              "api/managers/missions-manager",
+              "api/managers/modules-manager",
+              "api/managers/schematic-manager",
+              "api/managers/stacked-blocks-manager",
+              "api/managers/upgrades-manager"
+            ]
+          },
+          {
+            "group": "Events",
+            "pages": [
+              "api/events/overview",
+              "api/events/island-events",
+              "api/events/player-events",
+              "api/events/block-events"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "api/advanced/modules",
+              "api/advanced/custom-commands",
+              "api/advanced/database",
+              "api/advanced/algorithms"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

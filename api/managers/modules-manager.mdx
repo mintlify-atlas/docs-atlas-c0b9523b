@@ -1,0 +1,111 @@
+---
+title: ModulesManager
+description: Register and manage plugin modules
+---
+
+The `ModulesManager` handles the registration, loading, and management of plugin modules that extend SuperiorSkyblock2 functionality.
+
+## Methods
+
+### registerModule
+
+```java
+void registerModule(PluginModule pluginModule)
+PluginModule registerModule(File moduleFile) throws IOException, ReflectiveOperationException
+```
+
+Register a new module to the plugin.
+
+<ParamField path="pluginModule" type="PluginModule" required>
+  The module to register
+</ParamField>
+
+<ParamField path="moduleFile" type="File">
+  The module file to register from
+</ParamField>
+
+<ResponseField name="return" type="PluginModule">
+  The registered plugin module (when registering from file)
+</ResponseField>
+
+<ResponseField name="throws" type="IOException">
+  If there's an error reading the module file
+</ResponseField>
+
+<ResponseField name="throws" type="ReflectiveOperationException">
+  If there's an error loading the module class
+</ResponseField>
+
+### unregisterModule
+
+```java
+void unregisterModule(PluginModule pluginModule)
+```
+
+Unregister a module from the plugin.
+
+<ParamField path="pluginModule" type="PluginModule" required>
+  The module to unregister
+</ParamField>
+
+### getModule
+
+```java
+PluginModule getModule(String name)
+```
+
+Get a module by its name.
+
+<ParamField path="name" type="String" required>
+  The name of the module
+</ParamField>
+
+<ResponseField name="return" type="PluginModule">
+  The module instance or null if not found
+</ResponseField>
+
+### getModules
+
+```java
+Collection<PluginModule> getModules()
+```
+
+Get all the active modules currently running.
+
+<ResponseField name="return" type="Collection<PluginModule>">
+  Collection of all active modules
+</ResponseField>
+
+## Module Loading
+
+### enableModule
+
+```java
+void enableModule(PluginModule pluginModule)
+```
+
+Enable a specific module.
+
+<ParamField path="pluginModule" type="PluginModule" required>
+  The module to load
+</ParamField>
+
+### enableModules
+
+```java
+void enableModules(ModuleLoadTime moduleLoadTime)
+```
+
+Enable all modules with a specific module load time.
+
+<ParamField path="moduleLoadTime" type="ModuleLoadTime" required>
+  The module load time to load modules with
+</ParamField>
+
+## ModuleLoadTime
+
+The `ModuleLoadTime` enum specifies when a module should be loaded during plugin initialization. Common values include:
+
+- `BEFORE_WORLD_CREATION` - Load before worlds are created
+- `NORMAL` - Load during normal plugin initialization
+- `AFTER_MODULE_DATA` - Load after module data is loaded

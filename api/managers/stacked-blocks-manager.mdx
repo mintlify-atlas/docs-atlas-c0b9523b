@@ -1,0 +1,191 @@
+---
+title: StackedBlocksManager
+description: Manage stacked blocks and their amounts
+---
+
+The `StackedBlocksManager` handles stacked blocks on islands, including getting and setting block amounts, and managing holograms.
+
+## Getting Block Amounts
+
+### getStackedBlockAmount
+
+```java
+int getStackedBlockAmount(Block block)
+int getStackedBlockAmount(Location location)
+```
+
+Get the block amount in a specific block or location.
+
+<ParamField path="block" type="Block" required>
+  The block to check
+</ParamField>
+
+<ParamField path="location" type="Location" required>
+  The location to check
+</ParamField>
+
+<ResponseField name="return" type="int">
+  The stacked block amount
+</ResponseField>
+
+### getStackedBlockKey
+
+```java
+Key getStackedBlockKey(Location location)
+```
+
+Get the block's key in a specific location.
+
+<ParamField path="location" type="Location" required>
+  The location to check
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The block key or null if not found
+</ResponseField>
+
+## Setting Block Amounts
+
+### setStackedBlock
+
+```java
+boolean setStackedBlock(Block block, int amount)
+boolean setStackedBlock(Location location, Key blockKey, int amount)
+```
+
+Set a new amount for a specific block.
+
+<ParamField path="block" type="Block" required>
+  The block to set the amount to
+</ParamField>
+
+<ParamField path="location" type="Location" required>
+  The location of the block
+</ParamField>
+
+<ParamField path="blockKey" type="Key" required>
+  The key of the block
+</ParamField>
+
+<ParamField path="amount" type="int" required>
+  The new amount of the block
+</ParamField>
+
+<ResponseField name="return" type="boolean">
+  True on success
+</ResponseField>
+
+## Removing Stacked Blocks
+
+### removeStackedBlock
+
+```java
+int removeStackedBlock(Location location)
+```
+
+Remove stacked block at a specific location.
+
+<ParamField path="location" type="Location" required>
+  The location of the stacked block
+</ParamField>
+
+<ResponseField name="return" type="int">
+  The amount of the removed block, or 1 if there were no blocks in the specified location
+</ResponseField>
+
+### removeStackedBlocks
+
+```java
+Map<Location, Integer> removeStackedBlocks(Chunk chunk)
+Map<Location, Integer> removeStackedBlocks(World world, int chunkX, int chunkZ)
+```
+
+Remove stacked blocks at a specific chunk.
+
+<ParamField path="chunk" type="Chunk" required>
+  The chunk to remove stacked blocks from
+</ParamField>
+
+<ParamField path="world" type="World" required>
+  The world of the chunk
+</ParamField>
+
+<ParamField path="chunkX" type="int" required>
+  The x-coords value of the chunk
+</ParamField>
+
+<ParamField path="chunkZ" type="int" required>
+  The z-coords value of the chunk
+</ParamField>
+
+<ResponseField name="return" type="Map<Location, Integer>">
+  The stacked blocks in the provided chunk
+</ResponseField>
+
+## Getting Stacked Blocks
+
+### getStackedBlocks
+
+```java
+Map<Location, Integer> getStackedBlocks(Chunk chunk)
+Map<Location, Integer> getStackedBlocks(World world, int chunkX, int chunkZ)
+Map<Location, Integer> getStackedBlocks()
+```
+
+Get all the stacked blocks in a specific chunk or on the entire server.
+
+<ParamField path="chunk" type="Chunk">
+  The chunk to get stacked blocks from
+</ParamField>
+
+<ParamField path="world" type="World">
+  The world of the chunk
+</ParamField>
+
+<ParamField path="chunkX" type="int">
+  The x-coords value of the chunk
+</ParamField>
+
+<ParamField path="chunkZ" type="int">
+  The z-coords value of the chunk
+</ParamField>
+
+<ResponseField name="return" type="Map<Location, Integer>">
+  Map of locations to stacked block amounts
+</ResponseField>
+
+## Managing Holograms
+
+### updateStackedBlockHologram
+
+```java
+void updateStackedBlockHologram(Location location)
+void updateStackedBlockHolograms(Chunk chunk)
+```
+
+Update the hologram of a stacked block or all holograms in a chunk.
+
+<ParamField path="location" type="Location" required>
+  The location of the stacked block
+</ParamField>
+
+<ParamField path="chunk" type="Chunk" required>
+  The chunk to update holograms in
+</ParamField>
+
+### removeStackedBlockHologram
+
+```java
+void removeStackedBlockHologram(Location location)
+void removeStackedBlockHolograms(Chunk chunk)
+```
+
+Remove the hologram of a stacked block or all holograms in a chunk.
+
+<ParamField path="location" type="Location" required>
+  The location of the stacked block
+</ParamField>
+
+<ParamField path="chunk" type="Chunk" required>
+  The chunk to remove holograms from
+</ParamField>

@@ -1,0 +1,777 @@
+---
+title: Island
+description: Main Island interface for managing islands in SuperiorSkyblock2
+---
+
+The `Island` interface is the core API for managing islands in SuperiorSkyblock2. It provides comprehensive methods for island management, player interactions, permissions, upgrades, and more.
+
+## Getting an Island
+
+```java
+import com.bgsoftware.superiorskyblock.api.SuperiorSkyblockAPI;
+import com.bgsoftware.superiorskyblock.api.island.Island;
+import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
+import org.bukkit.entity.Player;
+
+public Island getPlayerIsland(Player player) {
+    SuperiorPlayer superiorPlayer = SuperiorSkyblockAPI.getPlayer(player);
+    return superiorPlayer.getIsland();
+}
+```
+
+## General Methods
+
+### getOwner()
+
+Get the owner of the island.
+
+<ParamField path="returns" type="SuperiorPlayer">
+  The island owner
+</ParamField>
+
+### getUniqueId()
+
+Get the unique ID of the island.
+
+<ParamField path="returns" type="UUID">
+  The island's unique identifier
+</ParamField>
+
+### getCreationTime()
+
+Get the creation time of the island.
+
+<ParamField path="returns" type="long">
+  The creation timestamp in milliseconds
+</ParamField>
+
+### getCreationTimeDate()
+
+Get the creation time of the island in a formatted string.
+
+<ParamField path="returns" type="String">
+  Formatted creation date string
+</ParamField>
+
+### getCache()
+
+Get the island cache.
+
+<ParamField path="returns" type="IslandCache">
+  The island's cache object
+</ParamField>
+
+## Player Management
+
+### getIslandMembers(boolean includeOwner)
+
+Get the list of members of the island.
+
+<ParamField path="includeOwner" type="boolean">
+  Whether the owner should be included in the list
+</ParamField>
+
+<ParamField path="returns" type="List<SuperiorPlayer>">
+  List of island members
+</ParamField>
+
+### getIslandMembers(PlayerRole... playerRoles)
+
+Get the list of members with specific roles.
+
+<ParamField path="playerRoles" type="PlayerRole...">
+  The roles to filter by
+</ParamField>
+
+<ParamField path="returns" type="List<SuperiorPlayer>">
+  List of members with specified roles
+</ParamField>
+
+### getBannedPlayers()
+
+Get all banned players.
+
+<ParamField path="returns" type="List<SuperiorPlayer>">
+  List of banned players
+</ParamField>
+
+### getIslandVisitors()
+
+Get all visitors currently on the island, including vanished ones.
+
+<ParamField path="returns" type="List<SuperiorPlayer>">
+  List of current visitors
+</ParamField>
+
+### getIslandVisitors(boolean vanishPlayers)
+
+Get all visitors currently on the island.
+
+<ParamField path="vanishPlayers" type="boolean">
+  Should vanished players be included?
+</ParamField>
+
+<ParamField path="returns" type="List<SuperiorPlayer>">
+  List of current visitors
+</ParamField>
+
+### inviteMember(SuperiorPlayer superiorPlayer)
+
+Invite a player to the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to invite
+</ParamField>
+
+### revokeInvite(SuperiorPlayer superiorPlayer)
+
+Revoke a player's invitation.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player whose invite should be revoked
+</ParamField>
+
+### isInvited(SuperiorPlayer superiorPlayer)
+
+Check if a player has been invited to the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the player is invited
+</ParamField>
+
+### addMember(SuperiorPlayer superiorPlayer, PlayerRole playerRole)
+
+Add a player to the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to add
+</ParamField>
+
+<ParamField path="playerRole" type="PlayerRole" required>
+  The role to assign to the player
+</ParamField>
+
+### removeMember(SuperiorPlayer superiorPlayer, MemberRemoveReason memberRemoveReason)
+
+Remove a member from the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to remove
+</ParamField>
+
+<ParamField path="memberRemoveReason" type="MemberRemoveReason" required>
+  The reason for removal
+</ParamField>
+
+### isMember(SuperiorPlayer superiorPlayer)
+
+Check if a player is a member of the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the player is a member
+</ParamField>
+
+### banMember(SuperiorPlayer superiorPlayer)
+
+Ban a player from the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to ban
+</ParamField>
+
+### banMember(SuperiorPlayer superiorPlayer, SuperiorPlayer whom)
+
+Ban a player from the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to ban
+</ParamField>
+
+<ParamField path="whom" type="SuperiorPlayer">
+  The player that executed the ban. If null, CONSOLE will be chosen
+</ParamField>
+
+### unbanMember(SuperiorPlayer superiorPlayer)
+
+Unban a player from the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to unban
+</ParamField>
+
+### isBanned(SuperiorPlayer superiorPlayer)
+
+Check if a player is banned from the island.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the player is banned
+</ParamField>
+
+### addCoop(SuperiorPlayer superiorPlayer)
+
+Add a player as a co-op member.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to add as co-op
+</ParamField>
+
+### removeCoop(SuperiorPlayer superiorPlayer)
+
+Remove a player from being a co-op member.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to remove from co-op
+</ParamField>
+
+### isCoop(SuperiorPlayer superiorPlayer)
+
+Check if a player is a co-op member.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to check
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the player is a co-op member
+</ParamField>
+
+### getCoopPlayers()
+
+Get all co-op players.
+
+<ParamField path="returns" type="List<SuperiorPlayer>">
+  List of co-op players
+</ParamField>
+
+### getCoopLimit()
+
+Get the co-op players limit.
+
+<ParamField path="returns" type="int">
+  The co-op limit
+</ParamField>
+
+### setCoopLimit(int coopLimit)
+
+Set the co-op players limit.
+
+<ParamField path="coopLimit" type="int" required>
+  The limit to set
+</ParamField>
+
+## Location Methods
+
+### getCenter(Dimension dimension)
+
+Get the center location of the island in a specific dimension.
+
+<ParamField path="dimension" type="Dimension" required>
+  The world dimension
+</ParamField>
+
+<ParamField path="returns" type="Location">
+  The center location
+</ParamField>
+
+### getCenterPosition()
+
+Get the center position of the island.
+
+<ParamField path="returns" type="BlockPosition">
+  The center block position
+</ParamField>
+
+### accessIslandWorld(Dimension dimension)
+
+Access the island's world, loading it safely if needed.
+
+<ParamField path="dimension" type="Dimension" required>
+  The dimension of the island world
+</ParamField>
+
+<ParamField path="returns" type="CompletableFuture<World>">
+  A future that completes with the world
+</ParamField>
+
+### getIslandHome(Dimension dimension)
+
+Get the members' home location for a specific dimension.
+
+<ParamField path="dimension" type="Dimension" required>
+  The world dimension
+</ParamField>
+
+<ParamField path="returns" type="Location">
+  The home location, or null if not set
+</ParamField>
+
+### setIslandHome(Location homeLocation)
+
+Set the home location of the island.
+
+<ParamField path="homeLocation" type="Location" required>
+  The new home location. The dimension is determined from the location's world
+</ParamField>
+
+### setIslandHome(Dimension dimension, WorldPosition homePosition)
+
+Set the home position for a specific dimension.
+
+<ParamField path="dimension" type="Dimension" required>
+  The dimension to set home for
+</ParamField>
+
+<ParamField path="homePosition" type="WorldPosition">
+  The new home position, or null to remove
+</ParamField>
+
+### getVisitorsLocation(Dimension dimension)
+
+Get the visitors' teleport location.
+
+<ParamField path="dimension" type="Dimension" required>
+  The dimension (currently unused)
+</ParamField>
+
+<ParamField path="returns" type="Location">
+  The visitors location, or null if not set
+</ParamField>
+
+### setVisitorsLocation(Location visitorsLocation)
+
+Set the visitors' teleport location.
+
+<ParamField path="visitorsLocation" type="Location">
+  The new visitors location, or null to remove
+</ParamField>
+
+### getMinimum()
+
+Get the minimum location of the island.
+
+<ParamField path="returns" type="Location">
+  The minimum corner location
+</ParamField>
+
+### getMinimumPosition()
+
+Get the minimum position of the island.
+
+<ParamField path="returns" type="BlockPosition">
+  The minimum corner position
+</ParamField>
+
+### getMaximum()
+
+Get the maximum location of the island.
+
+<ParamField path="returns" type="Location">
+  The maximum corner location
+</ParamField>
+
+### getMaximumPosition()
+
+Get the maximum position of the island.
+
+<ParamField path="returns" type="BlockPosition">
+  The maximum corner position
+</ParamField>
+
+### isInside(Location location)
+
+Check if a location is inside the island's area.
+
+<ParamField path="location" type="Location" required>
+  The location to check
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the location is inside the island
+</ParamField>
+
+### isInside(Location location, int extraRadius)
+
+Check if a location is inside the island's area with extra radius.
+
+<ParamField path="location" type="Location" required>
+  The location to check
+</ParamField>
+
+<ParamField path="extraRadius" type="int" required>
+  Additional radius to add to the range
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the location is inside the island
+</ParamField>
+
+### isInsideRange(Location location)
+
+Check if a location is inside the island's protected area.
+
+<ParamField path="location" type="Location" required>
+  The location to check
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the location is inside the protected range
+</ParamField>
+
+## Island Settings
+
+### isSpawn()
+
+Check if this is the spawn island.
+
+<ParamField path="returns" type="boolean">
+  True if this is the spawn island
+</ParamField>
+
+### setName(String islandName)
+
+Set the name of the island.
+
+<ParamField path="islandName" type="String" required>
+  The name to set
+</ParamField>
+
+### getName()
+
+Get the name of the island with respect to color-support.
+
+<ParamField path="returns" type="String">
+  The island name (formatted or stripped based on color-support)
+</ParamField>
+
+### getDescription()
+
+Get the description of the island.
+
+<ParamField path="returns" type="String">
+  The island description
+</ParamField>
+
+### setDescription(String description)
+
+Set the description of the island.
+
+<ParamField path="description" type="String" required>
+  The description to set
+</ParamField>
+
+### disbandIsland()
+
+Disband the island.
+
+### transferIsland(SuperiorPlayer superiorPlayer)
+
+Transfer the island's leadership to another player.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player to transfer leadership to
+</ParamField>
+
+<ParamField path="returns" type="boolean">
+  True if the transfer was successful
+</ParamField>
+
+### getIslandSize()
+
+Get the island radius.
+
+<ParamField path="returns" type="int">
+  The island size/radius
+</ParamField>
+
+### setIslandSize(int islandSize)
+
+Set the radius of the island.
+
+<ParamField path="islandSize" type="int" required>
+  The radius to set
+</ParamField>
+
+### getDiscord()
+
+Get the Discord associated with the island.
+
+<ParamField path="returns" type="String">
+  The Discord information
+</ParamField>
+
+### setDiscord(String discord)
+
+Set the Discord for the island.
+
+<ParamField path="discord" type="String" required>
+  The Discord information to set
+</ParamField>
+
+### getBiome()
+
+Get the current biome of the island.
+
+<ParamField path="returns" type="Biome">
+  The island's biome
+</ParamField>
+
+### setBiome(Biome biome)
+
+Change the biome of the island's area.
+
+<ParamField path="biome" type="Biome" required>
+  The biome to set
+</ParamField>
+
+### setBiome(Biome biome, boolean updateBlocks)
+
+Change the biome of the island's area.
+
+<ParamField path="biome" type="Biome" required>
+  The biome to set
+</ParamField>
+
+<ParamField path="updateBlocks" type="boolean" required>
+  Whether to update blocks visually
+</ParamField>
+
+### isLocked()
+
+Check if the island is locked to visitors.
+
+<ParamField path="returns" type="boolean">
+  True if the island is locked
+</ParamField>
+
+### setLocked(boolean locked)
+
+Lock or unlock the island to visitors.
+
+<ParamField path="locked" type="boolean" required>
+  Whether the island should be locked
+</ParamField>
+
+### isIgnored()
+
+Check if the island is ignored in the top islands.
+
+<ParamField path="returns" type="boolean">
+  True if the island is ignored from top
+</ParamField>
+
+### setIgnored(boolean ignored)
+
+Set whether the island should be ignored in top islands.
+
+<ParamField path="ignored" type="boolean" required>
+  Whether to ignore the island
+</ParamField>
+
+## Worth and Level
+
+### calcIslandWorth(SuperiorPlayer asker)
+
+Recalculate the island's worth value.
+
+<ParamField path="asker" type="SuperiorPlayer">
+  The player who initiated the calculation, or null
+</ParamField>
+
+### calcIslandWorth(SuperiorPlayer asker, Runnable callback)
+
+Recalculate the island's worth value with a callback.
+
+<ParamField path="asker" type="SuperiorPlayer">
+  The player who initiated the calculation, or null
+</ParamField>
+
+<ParamField path="callback" type="Runnable">
+  Callback to run when calculation completes, or null
+</ParamField>
+
+### getWorth()
+
+Get the worth value including money in the bank.
+
+<ParamField path="returns" type="BigDecimal">
+  The total island worth
+</ParamField>
+
+### getRawWorth()
+
+Get the worth value excluding bonus worth and bank money.
+
+<ParamField path="returns" type="BigDecimal">
+  The raw island worth
+</ParamField>
+
+### getBonusWorth()
+
+Get the bonus worth of the island.
+
+<ParamField path="returns" type="BigDecimal">
+  The bonus worth
+</ParamField>
+
+### setBonusWorth(BigDecimal bonusWorth)
+
+Set a bonus worth for the island.
+
+<ParamField path="bonusWorth" type="BigDecimal" required>
+  The bonus worth to set
+</ParamField>
+
+### getIslandLevel()
+
+Get the level of the island.
+
+<ParamField path="returns" type="BigDecimal">
+  The total island level
+</ParamField>
+
+### getRawLevel()
+
+Get the level excluding bonus level.
+
+<ParamField path="returns" type="BigDecimal">
+  The raw island level
+</ParamField>
+
+### getBonusLevel()
+
+Get the bonus level of the island.
+
+<ParamField path="returns" type="BigDecimal">
+  The bonus level
+</ParamField>
+
+### setBonusLevel(BigDecimal bonusLevel)
+
+Set a bonus level for the island.
+
+<ParamField path="bonusLevel" type="BigDecimal" required>
+  The bonus level to set
+</ParamField>
+
+## Block Management
+
+### handleBlockPlace(Block block)
+
+Handle a block placement, updating block counts and last-time status.
+
+<ParamField path="block" type="Block" required>
+  The block that was placed
+</ParamField>
+
+### handleBlockPlace(Key key, int amount)
+
+Handle placement of blocks by key with a specific amount.
+
+<ParamField path="key" type="Key" required>
+  The block's key
+</ParamField>
+
+<ParamField path="amount" type="int" required>
+  The amount of blocks placed
+</ParamField>
+
+### handleBlockBreak(Block block)
+
+Handle a block break, updating block counts and last-time status.
+
+<ParamField path="block" type="Block" required>
+  The block that was broken
+</ParamField>
+
+### handleBlockBreak(Key key, int amount)
+
+Handle breaking of blocks by key with a specific amount.
+
+<ParamField path="key" type="Key" required>
+  The block's key
+</ParamField>
+
+<ParamField path="amount" type="int" required>
+  The amount of blocks broken
+</ParamField>
+
+### getBlockCountAsBigInteger(Key key)
+
+Get the amount of a specific block on the island.
+
+<ParamField path="key" type="Key" required>
+  The block's key to check
+</ParamField>
+
+<ParamField path="returns" type="BigInteger">
+  The block count
+</ParamField>
+
+### getBlockCountsAsBigInteger()
+
+Get all block counts on the island.
+
+<ParamField path="returns" type="Map<Key, BigInteger>">
+  Map of all block counts
+</ParamField>
+
+## Messaging
+
+### sendMessage(String message)
+
+Send a plain message to all island members.
+
+<ParamField path="message" type="String" required>
+  The message to send
+</ParamField>
+
+### sendMessage(IMessageComponent messageComponent)
+
+Send a message component to all island members.
+
+<ParamField path="messageComponent" type="IMessageComponent" required>
+  The message component to send
+</ParamField>
+
+### sendTitle(String title, String subtitle, int fadeIn, int duration, int fadeOut)
+
+Send a title to all island members.
+
+<ParamField path="title" type="String">
+  The main title text, or null
+</ParamField>
+
+<ParamField path="subtitle" type="String">
+  The subtitle text, or null
+</ParamField>
+
+<ParamField path="fadeIn" type="int" required>
+  Fade-in duration in ticks
+</ParamField>
+
+<ParamField path="duration" type="int" required>
+  Title display duration in ticks
+</ParamField>
+
+<ParamField path="fadeOut" type="int" required>
+  Fade-out duration in ticks
+</ParamField>
+
+## Related APIs
+
+- [Island Bank](/api/island/island-bank) - Bank management
+- [Island Permissions](/api/island/island-permissions) - Permission system
+- [Island Upgrades](/api/island/island-upgrades) - Upgrade management
+- [Island Warps](/api/island/island-warps) - Warp system

@@ -1,0 +1,117 @@
+---
+title: 'Integrations Overview'
+description: 'Supported third-party plugin integrations for SuperiorSkyblock2'
+---
+
+SuperiorSkyblock2 supports integration with various popular Minecraft plugins to enhance functionality and compatibility.
+
+## Supported Integrations
+
+All integrations in SuperiorSkyblock2 are **soft dependencies**, meaning the plugin will function without them, but additional features become available when these plugins are installed.
+
+### Core Integrations
+
+<CardGroup cols={2}>
+  <Card title="PlaceholderAPI" icon="code" href="/integrations/placeholderapi">
+    Display dynamic island and player information using placeholders
+  </Card>
+  <Card title="Vault" icon="coins" href="/integrations/vault">
+    Economy integration for island banks and transactions
+  </Card>
+  <Card title="WorldEdit" icon="cube" href="/integrations/worldedit">
+    Schematic support for island templates (via FastAsyncWorldEdit)
+  </Card>
+</CardGroup>
+
+### Additional Integrations
+
+SuperiorSkyblock2 also integrates with many other plugins:
+
+<AccordionGroup>
+  <Accordion title="Spawner Plugins">
+    - **AdvancedSpawners** - Advanced spawner mechanics
+    - **EpicSpawners** (versions 6-9) - Enhanced spawner functionality
+    - **MergedSpawner** - Spawner stacking support
+    - **PvpingSpawners** - PvP-focused spawner features
+    - **RoseStacker** - Entity and block stacking
+    - **UltimateStacker** (versions 3-4) - Block and spawner stacking
+    - **WildStacker** - Advanced stacking mechanics
+  </Accordion>
+
+  <Accordion title="World Management">
+    - **SlimeWorldManager** - Slime world format support
+    - **AdvancedSlimePaper** - Paper-based slime worlds
+    - **Multiverse-Core** - Multi-world management compatibility
+    - **My_Worlds** - Alternative world management
+  </Accordion>
+
+  <Accordion title="Custom Items">
+    - **ItemsAdder** - Custom item support
+    - **Oraxen** - Custom items and blocks
+    - **Nexo** - Custom content integration
+    - **Slimefun** - Tech/magic item addon
+  </Accordion>
+
+  <Accordion title="Permissions & Cosmetics">
+    - **LuckPerms** - Permission management
+    - **ChangeSkin** - Skin changing support
+    - **SkinsRestorer** (versions 14-15) - Skin restoration
+  </Accordion>
+
+  <Accordion title="Utilities">
+    - **CoreProtect** - Block logging integration
+    - **Essentials** - Essential commands compatibility
+    - **ProtocolLib** - Protocol manipulation support
+    - **JetsMinions** - Minions system integration
+    - **CMI** - All-in-one plugin compatibility
+    - **SmoothTimber** - Tree felling mechanics
+  </Accordion>
+
+  <Accordion title="Vanish Plugins">
+    - **SuperVanish** - Advanced vanish features
+    - **VanishNoPacket** - Lightweight vanish support
+  </Accordion>
+
+  <Accordion title="Other Placeholders">
+    - **MVdWPlaceholderAPI** - Alternative placeholder API
+  </Accordion>
+</AccordionGroup>
+
+## Integration Setup
+
+<Steps>
+  <Step title="Install Dependencies">
+    Download and install the plugin(s) you want to integrate with into your server's `plugins` folder.
+  </Step>
+  
+  <Step title="Restart Server">
+    Restart your server to load both SuperiorSkyblock2 and the integration plugin.
+  </Step>
+  
+  <Step title="Verify Integration">
+    Check your server console for integration confirmation messages:
+    ```
+    [SuperiorSkyblock2] Using PlaceholderAPI for placeholders support.
+    [SuperiorSkyblock2] Using Vault as an economy provider.
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  SuperiorSkyblock2 uses a custom class-loading system for integrations. The `class-depends` section in `plugin.yml` lists all supported soft dependencies.
+</Note>
+
+## Requirements
+
+- **SuperiorSkyblock2** must be installed and running
+- Integration plugins must be compatible with your server version
+- Some integrations may have additional dependencies (e.g., Vault requires an economy plugin)
+
+## Need Help?
+
+If an integration isn't working:
+
+1. Verify both plugins are loaded by using `/plugins`
+2. Check the console for error messages
+3. Ensure you're using compatible versions
+4. Review the specific integration documentation page

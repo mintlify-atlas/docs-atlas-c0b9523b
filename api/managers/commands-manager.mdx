@@ -1,0 +1,138 @@
+---
+title: CommandsManager
+description: Register and manage custom commands for the plugin
+---
+
+The `CommandsManager` handles registration and management of custom sub-commands for both player and admin commands.
+
+## Methods
+
+### registerCommand
+
+```java
+void registerCommand(SuperiorCommand superiorCommand)
+```
+
+Register a sub-command.
+
+<ParamField path="superiorCommand" type="SuperiorCommand" required>
+  The sub command to register
+</ParamField>
+
+### unregisterCommand
+
+```java
+void unregisterCommand(SuperiorCommand superiorCommand)
+```
+
+Unregister a sub-command.
+
+<ParamField path="superiorCommand" type="SuperiorCommand" required>
+  The sub command to unregister
+</ParamField>
+
+### registerAdminCommand
+
+```java
+void registerAdminCommand(SuperiorCommand superiorCommand)
+```
+
+Register a sub-command to the admin command.
+
+<ParamField path="superiorCommand" type="SuperiorCommand" required>
+  The sub command to register
+</ParamField>
+
+### unregisterAdminCommand
+
+```java
+void unregisterAdminCommand(SuperiorCommand superiorCommand)
+```
+
+Unregister a sub-command from the admin command.
+
+<ParamField path="superiorCommand" type="SuperiorCommand" required>
+  The sub command to unregister
+</ParamField>
+
+### getSubCommands
+
+```java
+List<SuperiorCommand> getSubCommands()
+List<SuperiorCommand> getSubCommands(boolean includeDisabled)
+```
+
+Get all the registered sub-commands.
+
+<ParamField path="includeDisabled" type="boolean">
+  Whether to include disabled commands (optional)
+</ParamField>
+
+<ResponseField name="return" type="List<SuperiorCommand>">
+  List of all registered sub-commands
+</ResponseField>
+
+### getCommand
+
+```java
+SuperiorCommand getCommand(String commandLabel)
+```
+
+Get a sub command by its label.
+
+<ParamField path="commandLabel" type="String" required>
+  The label of the sub command
+</ParamField>
+
+<ResponseField name="return" type="SuperiorCommand">
+  The sub command if exists or null
+</ResponseField>
+
+### getAdminSubCommands
+
+```java
+List<SuperiorCommand> getAdminSubCommands()
+```
+
+Get all the registered admin sub-commands.
+
+<ResponseField name="return" type="List<SuperiorCommand>">
+  List of all registered admin sub-commands
+</ResponseField>
+
+### getAdminCommand
+
+```java
+SuperiorCommand getAdminCommand(String commandLabel)
+```
+
+Get an admin sub command by its label.
+
+<ParamField path="commandLabel" type="String" required>
+  The label of the sub command
+</ParamField>
+
+<ResponseField name="return" type="SuperiorCommand">
+  The sub command if exists or null
+</ResponseField>
+
+### dispatchSubCommand
+
+```java
+void dispatchSubCommand(CommandSender sender, String subCommand)
+void dispatchSubCommand(CommandSender sender, String subCommand, @Nullable String args)
+```
+
+Dispatch a sub command. If the sub command does not exist, Bukkit#dispatchCommand is executed.
+
+<ParamField path="sender" type="CommandSender" required>
+  The sender to dispatch the command
+</ParamField>
+
+<ParamField path="subCommand" type="String" required>
+  The sub-command to dispatch
+</ParamField>
+
+<ParamField path="args" type="String">
+  The argument to use for the command (nullable)
+</ParamField>

@@ -1,0 +1,106 @@
+---
+title: BlockValuesManager
+description: Manage block worth and level values for islands
+---
+
+The `BlockValuesManager` handles the worth and level values of blocks in the plugin. It manages custom block values and key parsers for calculating island worth and levels.
+
+## Methods
+
+### getBlockWorth
+
+```java
+BigDecimal getBlockWorth(Key key)
+```
+
+Get the worth value of a key.
+
+<ParamField path="key" type="Key" required>
+  The key to check
+</ParamField>
+
+<ResponseField name="return" type="BigDecimal">
+  The worth value
+</ResponseField>
+
+### getBlockLevel
+
+```java
+BigDecimal getBlockLevel(Key key)
+```
+
+Get the level value of a key.
+
+<ParamField path="key" type="Key" required>
+  The key to check
+</ParamField>
+
+<ResponseField name="return" type="BigDecimal">
+  The level value
+</ResponseField>
+
+### getBlockKey
+
+```java
+Key getBlockKey(Key key)
+```
+
+Get the exact key that is used in the config.
+
+<ParamField path="key" type="Key" required>
+  The key to check
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key from the config
+</ResponseField>
+
+### registerCustomKey
+
+```java
+void registerCustomKey(Key key, @Nullable BigDecimal worthValue, @Nullable BigDecimal levelValue)
+```
+
+Register a value for a key.
+
+<ParamField path="key" type="Key" required>
+  The key to set custom value of
+</ParamField>
+
+<ParamField path="worthValue" type="BigDecimal">
+  The custom worth value of the key (nullable)
+</ParamField>
+
+<ParamField path="levelValue" type="BigDecimal">
+  The custom level value of the key (nullable)
+</ParamField>
+
+### registerKeyParser
+
+```java
+void registerKeyParser(CustomKeyParser customKeyParser, Key... blockTypes)
+```
+
+Register a custom key parser.
+
+<ParamField path="customKeyParser" type="CustomKeyParser" required>
+  The custom key parser
+</ParamField>
+
+<ParamField path="blockTypes" type="Key..." required>
+  All the block types you want to check
+</ParamField>
+
+## SyncWorthStatus Enum
+
+The `SyncWorthStatus` enum represents the synchronization status for block worth values:
+
+- `NONE` - No synchronization
+- `BUY` - Synchronize with buy prices
+- `SELL` - Synchronize with sell prices
+
+```java
+public static SyncWorthStatus of(String name)
+```
+
+Convert a string to a `SyncWorthStatus` enum value.

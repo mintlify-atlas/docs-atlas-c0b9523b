@@ -1,0 +1,180 @@
+---
+title: "PlayersManager"
+description: "Manage SuperiorPlayer instances and player data"
+---
+
+## Overview
+
+The `PlayersManager` interface handles player-related operations including retrieving SuperiorPlayer wrappers and managing player containers. Access it via `SuperiorSkyblockAPI.getPlayers()`.
+
+## Player Retrieval
+
+<ParamField path="getSuperiorPlayer(String)" type="@Nullable SuperiorPlayer">
+  Get a player by their name.
+  
+  **Parameters:**
+  - `name` - The name to check
+  
+  **Returns:** The player with that name, or null if not found
+</ParamField>
+
+<ParamField path="getSuperiorPlayer(Player)" type="SuperiorPlayer">
+  Get a player wrapper from a Bukkit Player instance.
+  
+  **Parameters:**
+  - `player` - The Bukkit player to check
+  
+  **Returns:** The SuperiorPlayer wrapper for that player
+</ParamField>
+
+<ParamField path="getSuperiorPlayer(UUID)" type="SuperiorPlayer">
+  Get a player by their UUID.
+  
+  **Parameters:**
+  - `uuid` - The UUID to check
+  
+  **Returns:** The player with that UUID
+</ParamField>
+
+<ParamField path="getAllPlayers()" type="List<SuperiorPlayer>">
+  Get all the players that joined the server.
+  
+  **Returns:** List of all SuperiorPlayer objects
+</ParamField>
+
+## Player Role Methods (Deprecated)
+
+These methods are deprecated. Use the [RolesManager](/api/roles-manager) instead.
+
+<ParamField path="getPlayerRole(int)" type="@Nullable PlayerRole" deprecated>
+  Get a player role by its weight.
+  
+  **Parameters:**
+  - `weight` - The weight to check
+  
+  **Returns:** The player role with that weight
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getPlayerRoleFromId(int)" type="@Nullable PlayerRole" deprecated>
+  Get a player role by its id.
+  
+  **Parameters:**
+  - `id` - The id to check
+  
+  **Returns:** The player role with that id
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getPlayerRole(String)" type="PlayerRole" deprecated>
+  Get a player role by its name.
+  
+  **Parameters:**
+  - `name` - The name to check
+  
+  **Returns:** The player role with that name
+  
+  **Throws:** IllegalArgumentException if there's no role with that name
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getDefaultRole()" type="PlayerRole" deprecated>
+  Get the default role that players are assigned with when they join an island.
+  
+  **Returns:** The default player role
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getLastRole()" type="PlayerRole" deprecated>
+  Get the highest role in the ladder - aka, leader's role.
+  
+  **Returns:** The leader role
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getGuestRole()" type="PlayerRole" deprecated>
+  Get the guest's role.
+  
+  **Returns:** The guest role
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getCoopRole()" type="PlayerRole" deprecated>
+  Get the co-op's role.
+  
+  **Returns:** The co-op role
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+<ParamField path="getRoles()" type="List<PlayerRole>" deprecated>
+  Get a list of all the roles.
+  
+  **Returns:** List of all player roles
+  
+  **Deprecated:** Use RolesManager instead
+</ParamField>
+
+## Players Container
+
+<ParamField path="getPlayersContainer()" type="PlayersContainer">
+  Get the players container.
+  
+  **Returns:** The current players container
+</ParamField>
+
+<ParamField path="setPlayersContainer(PlayersContainer)" type="void">
+  Set a new players container.
+  
+  **Parameters:**
+  - `playersContainer` - The new players container to set
+</ParamField>
+
+## Example Usage
+
+```java
+import com.bgsoftware.superiorskyblock.api.SuperiorSkyblockAPI;
+import com.bgsoftware.superiorskyblock.api.handlers.PlayersManager;
+import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+import java.util.UUID;
+
+public class PlayersExample {
+    public void example(Player bukkitPlayer) {
+        PlayersManager playersManager = SuperiorSkyblockAPI.getPlayers();
+        
+        // Get SuperiorPlayer from Bukkit Player
+        SuperiorPlayer superiorPlayer = playersManager.getSuperiorPlayer(bukkitPlayer);
+        
+        // Get player by name
+        SuperiorPlayer player = playersManager.getSuperiorPlayer("PlayerName");
+        
+        // Get player by UUID
+        UUID playerUUID = bukkitPlayer.getUniqueId();
+        SuperiorPlayer playerByUUID = playersManager.getSuperiorPlayer(playerUUID);
+        
+        // Get all players
+        List<SuperiorPlayer> allPlayers = playersManager.getAllPlayers();
+        System.out.println("Total players: " + allPlayers.size());
+        
+        // Check if player has an island
+        if (superiorPlayer.hasIsland()) {
+            System.out.println("Player has an island!");
+        }
+    }
+}
+```
+
+## Related Classes
+
+- **SuperiorPlayer**: The wrapper class for players that provides island-related methods
+- **RolesManager**: For managing player roles (replaces deprecated role methods)
+- **PlayersContainer**: Custom container implementation for storing players

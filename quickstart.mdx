@@ -1,80 +1,454 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Get started with SuperiorSkyblock2 - create your first island and learn essential commands
 ---
 
-## Get started in three steps
+# Quick Start Guide
 
-Get your documentation site running locally and make your first customization.
+This guide will walk you through creating your first island and using the essential commands in SuperiorSkyblock2.
 
-### Step 1: Set up your local environment
+## Creating Your First Island
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+<Steps>
+  <Step title="Join Your Server">
+    Connect to your Minecraft server and spawn in the default world.
+  </Step>
+
+  <Step title="Create Your Island">
+    Use the create command to start your island:
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    ```bash
+    /island create MyIsland
+    ```
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    Or use the short alias:
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```bash
+    /is create MyIsland
+    ```
+    
+    <Note>
+      If island names are not required in your config (`island-names.required-for-creation: false`), you can simply use `/is create`
+    </Note>
+    
+    If schematics are available, you'll see a GUI menu to select your starting island type:
+    - **Normal**: Classic skyblock island
+    - **Desert**: Desert-themed island
+    - **Mycel**: Mushroom island
+    
+    Or specify a schematic directly:
+    
+    ```bash
+    /is create MyIsland normal
+    ```
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Explore Your Island">
+    You'll be teleported to your new island automatically (if `teleport-on-create: true`).
+    
+    Your island includes:
+    - Starting platform at y=100
+    - Default biome (Plains)
+    - 20x20 protected area
+    - Personal world border (toggle with `/is toggle border`)
+  </Step>
+</Steps>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+## Essential Player Commands
 
-### Step 3: Go live
+### Island Navigation
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+<CodeGroup>
+```bash Teleport Home
+/is teleport
+/is tp
+/is home
+```
 
-## Next steps
+```bash Visit Other Islands
+/is visit <player>
+/is v <player>
+```
 
-Now that you have your docs running, explore these key features:
+```bash View Top Islands
+/is top
+```
 
-<CardGroup cols={2}>
+```bash Island Information
+/is show
+/is show <player>
+```
+</CodeGroup>
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+### Team Management
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+<Steps>
+  <Step title="Invite Players">
+    Invite someone to join your island:
+    
+    ```bash
+    /is invite <player>
+    ```
+    
+    They'll receive an invitation they can accept:
+    
+    ```bash
+    /is accept <player>
+    ```
+  </Step>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+  <Step title="Manage Roles">
+    Promote members to give them more permissions:
+    
+    ```bash
+    /is promote <player>
+    ```
+    
+    Island roles (in order):
+    - **Member**: Basic permissions
+    - **Moderator**: Can invite, kick, and manage warps
+    - **Admin**: Can change settings and manage co-op
+    - **Leader**: Full control (you)
+    
+    Demote members:
+    
+    ```bash
+    /is demote <player>
+    ```
+    
+    Or set a specific role:
+    
+    ```bash
+    /is setrole <player> <role>
+    ```
+  </Step>
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+  <Step title="Remove Members">
+    Kick a player from your island:
+    
+    ```bash
+    /is kick <player>
+    ```
+    
+    Leave someone else's island:
+    
+    ```bash
+    /is leave
+    ```
+    
+    <Warning>
+      Kicking members requires the `KICK_MEMBER` permission (Moderator+ by default).
+    </Warning>
+  </Step>
+</Steps>
 
-</CardGroup>
+### Co-op System
+
+Temporarily allow players to build without making them full members:
+
+```bash
+# Add co-op player (max 8 by default)
+/is coop <player>
+
+# Remove co-op access
+/is uncoop <player>
+
+# View all co-op players
+/is coops
+```
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  Co-op players have build permissions but can't invite others or change island settings. Co-op access is perfect for allowing friends to help without full membership.
+</Note>
+
+## Island Management
+
+### Settings & Permissions
+
+<CodeGroup>
+```bash Settings Menu
+# Open interactive settings GUI
+/is settings
+```
+
+```bash Permissions Menu
+# Manage role permissions
+/is permissions
+```
+
+```bash Island Panel
+# Main management panel
+/is panel
+```
+</CodeGroup>
+
+Common settings you can toggle:
+- `PvP` - Player vs Player combat
+- `NATURAL_MONSTER_SPAWN` - Natural mob spawning
+- `CREEPER_EXPLOSION` - Creeper damage
+- `FIRE_SPREAD` - Fire spreading
+- `LAVA_FLOW` & `WATER_FLOW` - Liquid flow
+
+### Island Privacy
+
+```bash
+# Open island to public
+/is open
+
+# Close island to visitors
+/is close
+
+# Expel (kick) a visitor
+/is expel <player>
+
+# Ban a player from entering
+/is ban <player>
+
+# Unban a player
+/is pardon <player>
+
+# View banned players
+/is bans
+```
+
+### Warps
+
+Create teleport points on your island:
+
+```bash
+# Create a warp (default limit: 3)
+/is setwarp <name>
+
+# Delete a warp
+/is delwarp <name>
+
+# Teleport to a warp
+/is warp <player> <warp>
+
+# List all warps
+/is warps
+```
+
+<Note>
+  Warps can be made public or private. Public warps appear in `/is warps` for all players.
+</Note>
+
+## Island Economy
+
+### Island Bank
+
+Share money with your team:
+
+```bash
+# View bank balance
+/is balance
+/is bank
+
+# Deposit money
+/is deposit <amount>
+
+# Withdraw money (requires WITHDRAW_MONEY permission)
+/is withdraw <amount>
+```
+
+### Worth & Levels
+
+```bash
+# Recalculate island worth
+/is recalc
+
+# View block counts
+/is counts
+
+# Check specific block value
+/is value <block>
+
+# Open values menu
+/is values
+```
+
+Your island level is calculated from:
+- Block worth values (defined in `blockValues.yml`)
+- Block counts (tracked automatically)
+- Formula: `level = worth / 2` (configurable)
+
+## Upgrades & Progression
+
+### Island Upgrades
+
+```bash
+# Open upgrades menu
+/is upgrade
+
+# Rank up an upgrade
+/is rankup <upgrade>
+```
+
+Common upgrades:
+- **Island Size**: Expand your build area
+- **Crop Growth**: Increase crop growth speed
+- **Spawner Rates**: Boost spawner spawn rates
+- **Mob Drops**: Multiply mob drop amounts
+- **Team Limit**: Add more member slots
+- **Island Effects**: Add potion effects (Speed, Jump Boost, etc.)
+
+### Missions
+
+```bash
+# View available missions
+/is missions
+
+# Complete a mission
+/is mission <mission>
+```
+
+## Advanced Features
+
+### Island Customization
+
+<CodeGroup>
+```bash Biome
+# Change island biome
+/is biome <biome>
+# Example: /is biome JUNGLE
+```
+
+```bash Name
+# Rename your island
+/is name <new-name>
+```
+
+```bash Home Location
+# Set new teleport point
+/is setteleport
+```
+
+```bash Border Color
+# Change world border color
+/is border <color>
+# Colors: BLUE, GREEN, RED
+```
+</CodeGroup>
+
+### Island Chest
+
+Shared storage for your team:
+
+```bash
+# Open island chest
+/is chest
+```
+
+Default configuration:
+- **Pages**: 0 (upgradeable)
+- **Size**: 3 rows (upgradeable to 6)
+- **Access**: Requires `ISLAND_CHEST` permission
+
+### Fly Mode
+
+Enable creative-style flying on your island:
+
+```bash
+# Toggle island fly
+/is fly
+```
+
+<Warning>
+  Flying is automatically disabled when you leave your island boundaries.
+</Warning>
+
+### Team Chat
+
+```bash
+# Toggle team chat mode
+/is teamchat
+/is tc
+```
+
+When enabled, all messages go to island members only.
+
+## Tips & Best Practices
+
+### For Island Owners
+
+1. **Set Clear Permissions**: Use `/is permissions` to define what each role can do
+2. **Protect Valuables**: Only give Moderator+ the `VALUABLE_BREAK` permission
+3. **Regular Backups**: Admins should regularly backup the database
+4. **Monitor Worth**: Use `/is recalc` periodically to update your island ranking
+
+### For Team Members
+
+1. **Respect Boundaries**: Don't build outside the island limits
+2. **Communicate**: Use `/is teamchat` to coordinate with your team
+3. **Check Permissions**: Ask your leader if you can't perform an action
+4. **Contribute**: Deposit money with `/is deposit` to help fund upgrades
+
+### Island Organization
+
+- **Create Zones**: Use warps to mark different areas (farms, shops, builds)
+- **Expand Wisely**: Upgrade size before hitting the border
+- **Track Limits**: Monitor block limits with `/is counts` (default: 8 hoppers, 4 minecarts)
+- **Optimize Worth**: Focus on high-value blocks to climb `/is top`
+
+## Common Issues
+
+### Can't Create Island
+
+- **Already in Island**: Leave your current island with `/is leave`
+- **Invalid Name**: Names must be 3-16 characters (configurable)
+- **Name Taken**: Choose a unique island name
+- **Disband Limit**: Check remaining disbands (default: 5 per player)
+
+### Can't Build
+
+- **Not on Your Island**: Only build on your own island or where you have co-op
+- **Outside Border**: Enable border with `/is toggle border` to see boundaries
+- **No Permission**: Ask the island leader for the required permission
+- **Protected Spawn**: You're in the spawn region
+
+### Commands Not Working
+
+- **No Permission**: Ask admin for `superior.island.*` permission
+- **Wrong Syntax**: Use `/is help` to see correct command format
+- **Cooldown Active**: Some commands have cooldowns (e.g., recalc: 30 seconds)
+- **Island Required**: Create an island first with `/is create`
+
+## Help & Resources
+
+```bash
+# View all commands
+/is help
+/is help <page>
+
+# Get information about your team
+/is team
+
+# View current members and visitors
+/is panel
+
+# Check your language setting
+/is lang
+```
+
+<CardGroup cols={2}>
+  <Card title="Configuration Guide" icon="gear" href="/essentials/configuration">
+    Learn about advanced configuration options
+  </Card>
+  <Card title="API Documentation" icon="code" href="/api-reference">
+    Develop custom integrations and plugins
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+Now that you've created your first island, explore:
+
+- **Build Your Base**: Expand and customize your island
+- **Invite Friends**: Grow your island team
+- **Complete Missions**: Progress through challenges
+- **Upgrade Your Island**: Unlock new features and bonuses
+- **Compete**: Climb the `/is top` leaderboard
+
+<Note>
+  For a complete command reference, use `/is help` in-game or check the permissions list in `plugin.yml`.
 </Note>

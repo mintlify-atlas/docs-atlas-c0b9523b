@@ -1,0 +1,157 @@
+---
+title: SchematicManager
+description: Manage island schematics and schematic parsers
+---
+
+The `SchematicManager` handles loading, saving, and parsing of island schematics.
+
+## Methods
+
+### getSchematic
+
+```java
+Schematic getSchematic(String name)
+```
+
+Get a schematic by its name.
+
+<ParamField path="name" type="String" required>
+  The name to check
+</ParamField>
+
+<ResponseField name="return" type="Schematic">
+  The schematic with that name or null if not found
+</ResponseField>
+
+### getSchematics
+
+```java
+List<String> getSchematics()
+```
+
+Get a list of all the schematics.
+
+<ResponseField name="return" type="List<String>">
+  List of schematic names
+</ResponseField>
+
+## Schematic Parsers
+
+### registerSchematicParser
+
+```java
+void registerSchematicParser(SchematicParser schematicParser)
+```
+
+Register a new schematic parser. Files will be parsed using the registered parsers. The plugin will attempt to parse the schematic files using each of the parsers in the same order they were registered. If no parsers are available, or no parser could parse the file, the plugin will use the default parser.
+
+<ParamField path="schematicParser" type="SchematicParser" required>
+  The schematic-parser to register
+</ParamField>
+
+### getSchematicParsers
+
+```java
+List<SchematicParser> getSchematicParsers()
+```
+
+Get all the registered parsers, in the same order they were registered.
+
+<ResponseField name="return" type="List<SchematicParser>">
+  List of registered schematic parsers
+</ResponseField>
+
+## Saving Schematics
+
+### saveSchematic (Simple)
+
+```java
+void saveSchematic(SuperiorPlayer superiorPlayer, String schematicName)
+void saveSchematic(SuperiorPlayer superiorPlayer, String schematicName, boolean saveAir)
+```
+
+Save a schematic using the player's WorldEdit selection.
+
+<ParamField path="superiorPlayer" type="SuperiorPlayer" required>
+  The player who saves the schematic
+</ParamField>
+
+<ParamField path="schematicName" type="String" required>
+  The schematic name
+</ParamField>
+
+<ParamField path="saveAir" type="boolean">
+  Whether to save air blocks into the schematic
+</ParamField>
+
+### saveSchematic (With Positions)
+
+```java
+void saveSchematic(Location pos1, Location pos2, int offsetX, int offsetY, int offsetZ, String schematicName)
+void saveSchematic(Location pos1, Location pos2, int offsetX, int offsetY, int offsetZ, float yaw, float pitch, String schematicName)
+void saveSchematic(Location pos1, Location pos2, int offsetX, int offsetY, int offsetZ, String schematicName, Runnable callable)
+void saveSchematic(Location pos1, Location pos2, int offsetX, int offsetY, int offsetZ, float yaw, float pitch, String schematicName, @Nullable Runnable callable)
+```
+
+Save a schematic from two positions.
+
+<ParamField path="pos1" type="Location" required>
+  First position for the schematic
+</ParamField>
+
+<ParamField path="pos2" type="Location" required>
+  Second position for the schematic
+</ParamField>
+
+<ParamField path="offsetX" type="int" required>
+  The offset x value for the schematic (from minimum location between the two)
+</ParamField>
+
+<ParamField path="offsetY" type="int" required>
+  The offset y value for the schematic (from minimum location between the two)
+</ParamField>
+
+<ParamField path="offsetZ" type="int" required>
+  The offset z value for the schematic (from minimum location between the two)
+</ParamField>
+
+<ParamField path="yaw" type="float">
+  The yaw value of the schematic
+</ParamField>
+
+<ParamField path="pitch" type="float">
+  The pitch value of the schematic
+</ParamField>
+
+<ParamField path="schematicName" type="String" required>
+  The new schematic name that will be created
+</ParamField>
+
+<ParamField path="callable" type="Runnable">
+  A runnable that will be ran after the task is completed (nullable)
+</ParamField>
+
+### saveSchematic (With Options)
+
+```java
+void saveSchematic(Location pos1, Location pos2, SchematicOptions schematicOptions)
+void saveSchematic(Location pos1, Location pos2, SchematicOptions schematicOptions, @Nullable Runnable callable)
+```
+
+Save a schematic with custom options.
+
+<ParamField path="pos1" type="Location" required>
+  First position for the schematic
+</ParamField>
+
+<ParamField path="pos2" type="Location" required>
+  Second position for the schematic
+</ParamField>
+
+<ParamField path="schematicOptions" type="SchematicOptions" required>
+  The options for creating the new schematic
+</ParamField>
+
+<ParamField path="callable" type="Runnable">
+  A runnable that will be ran after the task is completed (nullable)
+</ParamField>

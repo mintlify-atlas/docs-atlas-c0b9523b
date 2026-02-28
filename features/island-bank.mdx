@@ -1,0 +1,180 @@
+---
+title: Island Bank
+description: Manage your island's shared money storage with the island banking system
+---
+
+The Island Bank is a shared economy system that allows island members to pool their resources. Members can deposit and withdraw money based on their permissions.
+
+## Opening the Bank
+
+Access your island's bank interface:
+
+```bash
+/island bank
+```
+
+This opens a menu displaying:
+- Current bank balance
+- Bank transaction history
+- Deposit and withdraw options
+- Bank limit (if configured)
+
+<Info>
+The bank is shared among all island members. Any member with appropriate permissions can view the balance using `/island balance`.
+</Info>
+
+## Depositing Money
+
+Transfer money from your personal account to the island bank:
+
+```bash
+/island deposit <amount>
+```
+
+<Steps>
+  <Step title="Check your balance">
+    Ensure you have enough money in your personal account to deposit.
+  </Step>
+  
+  <Step title="Execute deposit command">
+    Use `/island deposit <amount>` to transfer funds.
+  </Step>
+  
+  <Step title="Confirmation">
+    Money is immediately transferred from your account to the island bank.
+  </Step>
+</Steps>
+
+Requirements:
+- `superior.island.deposit` permission
+- `DEPOSIT_MONEY` island privilege (Member role and above by default)
+- Sufficient personal balance
+
+<Note>
+All island members are notified when someone deposits money into the bank.
+</Note>
+
+## Withdrawing Money
+
+Transfer money from the island bank to your personal account:
+
+```bash
+/island withdraw <amount>
+```
+
+Requirements:
+- `superior.island.withdraw` permission
+- `WITHDRAW_MONEY` island privilege (Moderator role and above by default)
+- Sufficient bank balance
+
+<Tip>
+You can withdraw up to the current bank balance. If you request more than available, the maximum possible amount will be withdrawn.
+</Tip>
+
+## Checking Bank Balance
+
+View the current island bank balance without opening the menu:
+
+```bash
+/island balance
+```
+
+## Bank Limits
+
+Servers can configure bank limits to cap the maximum amount an island can store:
+
+```yaml
+default-values:
+  bank-limit: -1  # -1 means unlimited
+```
+
+Benefits of bank limits:
+- Can be increased through upgrades
+- Creates progression system
+- Balances economy
+
+<Info>
+When a bank limit is set, deposits that would exceed the limit are rejected. The limit can be increased using the `/admin addbanklimit` command or through island upgrades.
+</Info>
+
+## Transaction History
+
+The bank maintains a complete history of all transactions:
+
+```bash
+/island bank
+```
+
+Then navigate to the transaction logs section. Each transaction shows:
+- Player who performed the action
+- Action type (deposit/withdrawal)
+- Amount
+- Timestamp
+- Success or failure status
+
+<Note>
+Transaction logging can be configured in the bank module settings. Logs can be cached in memory or stored in the database.
+</Note>
+
+## Bank Interest
+
+Some servers may configure automatic interest payments to island banks. This is managed through the plugin configuration and can reward active islands.
+
+Interest features:
+- Configurable interest rate
+- Scheduled payouts
+- Can be tied to island level or worth
+
+## Admin Commands
+
+Administrators can manage island banks with special commands:
+
+```bash
+# Deposit money into an island's bank
+/admin deposit <player> <amount>
+
+# Withdraw money from an island's bank
+/admin withdraw <player> <amount>
+
+# Set bank limit for an island
+/admin setbanklimit <player> <limit>
+
+# Add to existing bank limit
+/admin addbanklimit <player> <amount>
+```
+
+Permissions:
+- `superior.admin.deposit` - Admin deposit command
+- `superior.admin.withdraw` - Admin withdraw command
+- `superior.admin.setbanklimit` - Set bank limit
+- `superior.admin.addbanklimit` - Increase bank limit
+
+## Integration with Economy
+
+The island bank integrates with your server's economy plugin through Vault:
+
+- Deposits withdraw from player's Vault balance
+- Withdrawals add to player's Vault balance
+- All transactions are logged
+- Failed transactions are tracked
+
+<Tip>
+Server administrators can also configure custom commands to execute on withdrawal, allowing for special rewards or integrations.
+</Tip>
+
+## Use Cases
+
+**Team Resource Pooling**
+- Members contribute to shared funds
+- Moderators manage withdrawals for upgrades
+- Track contribution history
+
+**Island Upgrades**
+- Save money for expensive upgrades
+- Leader can withdraw for purchases
+- Transparent spending history
+
+**Payouts and Rewards**
+- Receive island competition prizes
+- Automated interest payments
+- Admin rewards for achievements

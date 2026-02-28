@@ -1,0 +1,1076 @@
+---
+title: 'SuperiorPlayer'
+description: 'The main player wrapper interface for interacting with players in SuperiorSkyblock2'
+---
+
+The `SuperiorPlayer` interface is the primary way to interact with players in SuperiorSkyblock2. It wraps Bukkit's player object and provides extensive functionality for managing player data, islands, permissions, preferences, and more.
+
+## Getting a SuperiorPlayer
+
+```java
+import com.bgsoftware.superiorskyblock.api.SuperiorSkyblockAPI;
+import com.bgsoftware.superiorskyblock.api.wrappers.SuperiorPlayer;
+
+// From a Bukkit Player object
+Player player = ...;
+SuperiorPlayer superiorPlayer = SuperiorSkyblockAPI.getPlayer(player);
+
+// From a UUID
+UUID uuid = ...;
+SuperiorPlayer superiorPlayer = SuperiorSkyblockAPI.getPlayer(uuid);
+
+// From a player name
+String name = "PlayerName";
+SuperiorPlayer superiorPlayer = SuperiorSkyblockAPI.getPlayer(name);
+```
+
+## Creating a SuperiorPlayer
+
+You can create a `SuperiorPlayer` object using the Builder pattern:
+
+```java
+SuperiorPlayer player = SuperiorPlayer.newBuilder()
+    .setUniqueId(uuid)
+    .setName("PlayerName")
+    .setPlayerRole(PlayerRole.defaultRole())
+    .setDisbands(3)
+    .setLocale(Locale.ENGLISH)
+    .build();
+```
+
+## General Methods
+
+<ResponseField name="getUniqueId" type="UUID">
+  Get the UUID of the player.
+  
+  ```java
+  UUID uuid = superiorPlayer.getUniqueId();
+  ```
+</ResponseField>
+
+<ResponseField name="getName" type="String">
+  Get the last known name of the player.
+  
+  ```java
+  String name = superiorPlayer.getName();
+  ```
+</ResponseField>
+
+<ResponseField name="getCache" type="PlayerCache">
+  Get the player's cache for storing temporary data. The cache is not persistent between server sessions.
+  
+  ```java
+  PlayerCache cache = superiorPlayer.getCache();
+  ```
+</ResponseField>
+
+<ResponseField name="getTextureValue" type="String">
+  Get the last known skin-texture value of the player.
+  
+  ```java
+  String texture = superiorPlayer.getTextureValue();
+  ```
+</ResponseField>
+
+<ResponseField name="setTextureValue" type="void">
+  Set the skin-texture value for the player.
+  
+  ```java
+  superiorPlayer.setTextureValue(textureValue);
+  ```
+  
+  <ParamField path="textureValue" type="String" required>
+    The skin texture value to set
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="updateLastTimeStatus" type="void">
+  Update the last time the player joined or left the server to the current time.
+  
+  ```java
+  superiorPlayer.updateLastTimeStatus();
+  ```
+</ResponseField>
+
+<ResponseField name="setLastTimeStatus" type="void">
+  Set the last time the player joined or left the server.
+  
+  ```java
+  superiorPlayer.setLastTimeStatus(System.currentTimeMillis());
+  ```
+  
+  <ParamField path="lastTimeStatus" type="long" required>
+    The time in milliseconds to set
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="getLastTimeStatus" type="long">
+  Get the last time the player joined or left the server.
+  
+  ```java
+  long lastTime = superiorPlayer.getLastTimeStatus();
+  ```
+</ResponseField>
+
+<ResponseField name="updateName" type="void">
+  Update the cached name with the current player's name. When the player is offline, nothing will happen.
+  
+  ```java
+  superiorPlayer.updateName();
+  ```
+</ResponseField>
+
+<ResponseField name="setName" type="void">
+  Set the cached name. When the player joins the server, it will be synced with their correct name.
+  
+  ```java
+  superiorPlayer.setName("NewName");
+  ```
+  
+  <ParamField path="name" type="String" required>
+    The name to set
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="asPlayer" type="Player">
+  Get the Bukkit Player object. Returns `null` if the player is offline.
+  
+  ```java
+  Player player = superiorPlayer.asPlayer();
+  if (player != null) {
+      // Player is online
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="asOfflinePlayer" type="OfflinePlayer">
+  Get the Bukkit OfflinePlayer object. Can return `null` for invalid players (e.g., NPCs).
+  
+  ```java
+  OfflinePlayer offlinePlayer = superiorPlayer.asOfflinePlayer();
+  ```
+</ResponseField>
+
+<ResponseField name="isOnline" type="boolean">
+  Check whether the player is currently online.
+  
+  ```java
+  if (superiorPlayer.isOnline()) {
+      // Player is online
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="runIfOnline" type="void">
+  Execute code only if the player is online.
+  
+  ```java
+  superiorPlayer.runIfOnline(player -> {
+      player.sendMessage("You are online!");
+  });
+  ```
+  
+  <ParamField path="toRun" type="Consumer<Player>" required>
+    Consumer to execute with the online player
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="hasFlyGamemode" type="boolean">
+  Check whether the player is in a gamemode with fly mode enabled. Returns `false` when the player is offline.
+  
+  ```java
+  boolean canFly = superiorPlayer.hasFlyGamemode();
+  ```
+</ResponseField>
+
+<ResponseField name="getOpenedView" type="MenuView<?, ?>">
+  Get the currently opened menu view for the player. Returns `null` when the player is offline or no view is opened.
+  
+  ```java
+  MenuView<?, ?> view = superiorPlayer.getOpenedView();
+  ```
+</ResponseField>
+
+<ResponseField name="isAFK" type="boolean">
+  Check whether the player is AFK. Returns `false` when the player is offline.
+  
+  ```java
+  boolean afk = superiorPlayer.isAFK();
+  ```
+</ResponseField>
+
+<ResponseField name="isVanished" type="boolean">
+  Check whether the player is vanished. Returns `false` when the player is offline.
+  
+  ```java
+  boolean vanished = superiorPlayer.isVanished();
+  ```
+</ResponseField>
+
+<ResponseField name="isShownAsOnline" type="boolean">
+  Check whether the player is shown as online. Returns `false` if vanished, in spectator mode, or offline.
+  
+  ```java
+  boolean shownAsOnline = superiorPlayer.isShownAsOnline();
+  ```
+</ResponseField>
+
+### Permission Methods
+
+<ResponseField name="hasPermission" type="boolean">
+  Check whether the player has a permission. Returns `false` when the player is offline.
+  
+  ```java
+  // Check server permission
+  boolean hasPerm = superiorPlayer.hasPermission("some.permission");
+  
+  // Check island privilege
+  boolean hasPrivilege = superiorPlayer.hasPermission(IslandPrivilege.FLY);
+  ```
+  
+  <ParamField path="permission" type="String | IslandPrivilege" required>
+    The permission to check - either a String for server permissions or IslandPrivilege for island permissions
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="hasPermissionWithoutOP" type="boolean">
+  Check whether the player has a permission without having OP status.
+  
+  ```java
+  boolean hasPerm = superiorPlayer.hasPermissionWithoutOP("some.permission");
+  ```
+  
+  <ParamField path="permission" type="String" required>
+    The permission to check
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="hasBypassPermission" type="boolean">
+  Check whether the player has the bypass permission for an IslandPrivilege.
+  
+  ```java
+  boolean canBypass = superiorPlayer.hasBypassPermission(IslandPrivilege.BREAK);
+  ```
+  
+  <ParamField path="permission" type="IslandPrivilege" required>
+    The island privilege to check bypass permission for
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="canHit" type="HitActionResult">
+  Check whether this player can hit another player. Takes into account PvP settings, warm-up, and various protection rules.
+  
+  Players cannot hit each other if:
+  - They are inside an island that has PvP disabled
+  - One of them has PvP warm-up active
+  - They are both in the same island and hitting outside a PvP world
+  - One of the players isn't online
+  - The target is a visitor or coop who can't take damage
+  
+  ```java
+  HitActionResult result = superiorPlayer.canHit(otherPlayer);
+  if (result == HitActionResult.SUCCESS) {
+      // Can hit the other player
+  }
+  ```
+  
+  <ParamField path="otherPlayer" type="SuperiorPlayer" required>
+    The other player to check
+  </ParamField>
+</ResponseField>
+
+## Location Methods
+
+<ResponseField name="getWorld" type="World">
+  Get the world the player is currently in. Returns `null` when the player is offline.
+  
+  ```java
+  World world = superiorPlayer.getWorld();
+  ```
+</ResponseField>
+
+<ResponseField name="getLocation" type="Location">
+  Get the current location of the player. Returns `null` when the player is offline.
+  
+  ```java
+  // Get new Location object
+  Location loc = superiorPlayer.getLocation();
+  
+  // Reuse existing Location object
+  Location reusedLoc = new Location(null, 0, 0, 0);
+  superiorPlayer.getLocation(reusedLoc);
+  ```
+  
+  <ParamField path="location" type="Location" optional>
+    Location object to reuse (optional)
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="teleport" type="void">
+  Teleport the player to a location or island.
+  
+  ```java
+  // Teleport to a location
+  superiorPlayer.teleport(location);
+  
+  // Teleport with callback
+  superiorPlayer.teleport(location, success -> {
+      if (success) {
+          // Teleport successful
+      }
+  });
+  
+  // Teleport to an island
+  superiorPlayer.teleport(island);
+  
+  // Teleport to specific dimension
+  superiorPlayer.teleport(island, Dimension.NORMAL);
+  
+  // Teleport to island with callback
+  superiorPlayer.teleport(island, Dimension.NETHER, success -> {
+      if (success) {
+          // Teleport successful
+      }
+  });
+  ```
+  
+  <ParamField path="location" type="Location">
+    The location to teleport to
+  </ParamField>
+  
+  <ParamField path="island" type="Island">
+    The island to teleport to
+  </ParamField>
+  
+  <ParamField path="dimension" type="Dimension">
+    The dimension to teleport to (NORMAL, NETHER, THE_END)
+  </ParamField>
+  
+  <ParamField path="teleportResult" type="Consumer<Boolean>" optional>
+    Consumer called when teleportation completes with success status
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="isInsideIsland" type="boolean">
+  Check whether the player is currently inside their island. Returns `false` when offline or without an island.
+  
+  ```java
+  boolean inside = superiorPlayer.isInsideIsland();
+  ```
+</ResponseField>
+
+## Island Methods
+
+<ResponseField name="getIslandLeader" type="SuperiorPlayer">
+  Get the island owner of the player's island.
+  
+  ```java
+  SuperiorPlayer leader = superiorPlayer.getIslandLeader();
+  ```
+</ResponseField>
+
+<ResponseField name="getIsland" type="Island">
+  Get the island the player is a member of. Returns `null` if the player doesn't have an island.
+  
+  ```java
+  Island island = superiorPlayer.getIsland();
+  if (island != null) {
+      // Player has an island
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="setIsland" type="void">
+  Set the island of the player. **Can cause issues if not used properly!**
+  
+  ```java
+  superiorPlayer.setIsland(island);
+  ```
+  
+  <ParamField path="island" type="Island" required>
+    The island to set - must contain the player as a member
+  </ParamField>
+  
+  <Warning>
+    This method should be used carefully. The island must already contain the player as a member, or an `IllegalArgumentException` will be thrown.
+  </Warning>
+</ResponseField>
+
+<ResponseField name="hasIsland" type="boolean">
+  Check if this player is a member of an island.
+  
+  ```java
+  if (superiorPlayer.hasIsland()) {
+      // Player is in an island
+  }
+  ```
+</ResponseField>
+
+### Island Invitations
+
+<ResponseField name="addInvite" type="void">
+  Add an invitation to an island for the player. **Do not call this method directly** unless you know what you're doing. Instead, use `Island.inviteMember(SuperiorPlayer)`.
+  
+  <ParamField path="island" type="Island" required>
+    The island that invited the player
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="removeInvite" type="void">
+  Remove an invitation from an island for the player. **Do not call this method directly** unless you know what you're doing. Instead, use `Island.revokeInvite(SuperiorPlayer)`.
+  
+  <ParamField path="island" type="Island" required>
+    The island to remove the invitation from
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="getInvites" type="List<Island>">
+  Get all pending invites for the player, in the same order they were sent.
+  
+  ```java
+  List<Island> invites = superiorPlayer.getInvites();
+  for (Island invite : invites) {
+      // Process each invite
+  }
+  ```
+</ResponseField>
+
+### Coop Islands
+
+<ResponseField name="addCoop" type="void">
+  Mark player as a coop member of an island. **Can cause issues if not used properly!**
+  
+  <ParamField path="island" type="Island" required>
+    The island to mark the player as coop - must contain player as a coop member
+  </ParamField>
+  
+  <Warning>
+    The island must already contain the player as a coop, or an `IllegalArgumentException` will be thrown.
+  </Warning>
+</ResponseField>
+
+<ResponseField name="removeCoop" type="void">
+  Remove mark of the player as a coop of an island. **Can cause issues if not used properly!**
+  
+  <ParamField path="island" type="Island" required>
+    The island to remove the coop mark from
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="getCoopIslands" type="List<Island>">
+  Get all islands that the player is coop of.
+  
+  ```java
+  List<Island> coopIslands = superiorPlayer.getCoopIslands();
+  ```
+</ResponseField>
+
+### Player Role
+
+<ResponseField name="getPlayerRole" type="PlayerRole">
+  Get the role of the player on their island.
+  
+  ```java
+  PlayerRole role = superiorPlayer.getPlayerRole();
+  ```
+</ResponseField>
+
+<ResponseField name="setPlayerRole" type="void">
+  Set the role of the player on their island.
+  
+  ```java
+  superiorPlayer.setPlayerRole(PlayerRole.of("admin"));
+  ```
+  
+  <ParamField path="playerRole" type="PlayerRole" required>
+    The role to give the player
+  </ParamField>
+</ResponseField>
+
+### Disbands
+
+<ResponseField name="getDisbands" type="int">
+  Get the amount of disbands remaining for the player.
+  
+  ```java
+  int disbands = superiorPlayer.getDisbands();
+  ```
+</ResponseField>
+
+<ResponseField name="setDisbands" type="void">
+  Set the amount of disbands for the player.
+  
+  ```java
+  superiorPlayer.setDisbands(3);
+  ```
+  
+  <ParamField path="disbands" type="int" required>
+    The number of disbands to set
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="hasDisbands" type="boolean">
+  Check whether the player has any disbands remaining.
+  
+  ```java
+  if (superiorPlayer.hasDisbands()) {
+      // Can disband island
+  }
+  ```
+</ResponseField>
+
+## Preferences Methods
+
+<ResponseField name="getUserLocale" type="Locale">
+  Get the locale of the player.
+  
+  ```java
+  Locale locale = superiorPlayer.getUserLocale();
+  ```
+</ResponseField>
+
+<ResponseField name="setUserLocale" type="void">
+  Set the locale of the player.
+  
+  ```java
+  superiorPlayer.setUserLocale(Locale.FRENCH);
+  ```
+  
+  <ParamField path="locale" type="Locale" required>
+    The locale to set
+  </ParamField>
+</ResponseField>
+
+### World Border
+
+<ResponseField name="hasWorldBorderEnabled" type="boolean">
+  Check whether the world border is enabled for the player.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasWorldBorderEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleWorldBorder" type="void">
+  Toggle the world border for the player.
+  
+  ```java
+  superiorPlayer.toggleWorldBorder();
+  ```
+</ResponseField>
+
+<ResponseField name="setWorldBorderEnabled" type="void">
+  Set whether the world border is enabled for the player.
+  
+  ```java
+  superiorPlayer.setWorldBorderEnabled(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable borders, false to disable
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="updateWorldBorder" type="void">
+  Update the world border for this player.
+  
+  ```java
+  superiorPlayer.updateWorldBorder(island);
+  ```
+  
+  <ParamField path="island" type="Island">
+    The island the player should see the border of (can be null)
+  </ParamField>
+</ResponseField>
+
+### Blocks Stacker
+
+<ResponseField name="hasBlocksStackerEnabled" type="boolean">
+  Check whether blocks-stacker mode is enabled for the player.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasBlocksStackerEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleBlocksStacker" type="void">
+  Toggle the blocks-stacker mode for the player.
+  
+  ```java
+  superiorPlayer.toggleBlocksStacker();
+  ```
+</ResponseField>
+
+<ResponseField name="setBlocksStacker" type="void">
+  Set whether blocks-stacker mode is enabled for the player.
+  
+  ```java
+  superiorPlayer.setBlocksStacker(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable blocks-stacker mode
+  </ParamField>
+</ResponseField>
+
+### Schematic Mode
+
+<ResponseField name="hasSchematicModeEnabled" type="boolean">
+  Check whether schematic mode is enabled for the player.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasSchematicModeEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleSchematicMode" type="void">
+  Toggle the schematic mode for the player.
+  
+  ```java
+  superiorPlayer.toggleSchematicMode();
+  ```
+</ResponseField>
+
+<ResponseField name="setSchematicMode" type="void">
+  Set whether schematic mode is enabled for the player.
+  
+  ```java
+  superiorPlayer.setSchematicMode(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable schematic mode
+  </ParamField>
+</ResponseField>
+
+### Team Chat
+
+<ResponseField name="hasTeamChatEnabled" type="boolean">
+  Check whether team chat is enabled for the player.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasTeamChatEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleTeamChat" type="void">
+  Toggle the team chat for the player.
+  
+  ```java
+  superiorPlayer.toggleTeamChat();
+  ```
+</ResponseField>
+
+<ResponseField name="setTeamChat" type="void">
+  Set whether team chat is enabled for the player.
+  
+  ```java
+  superiorPlayer.setTeamChat(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable team chat
+  </ParamField>
+</ResponseField>
+
+### Bypass Mode
+
+<ResponseField name="hasBypassModeEnabled" type="boolean">
+  Check whether bypass mode is enabled for the player.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasBypassModeEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleBypassMode" type="void">
+  Toggle the bypass mode for the player.
+  
+  ```java
+  superiorPlayer.toggleBypassMode();
+  ```
+</ResponseField>
+
+<ResponseField name="setBypassMode" type="void">
+  Set whether bypass mode is enabled for the player.
+  
+  ```java
+  superiorPlayer.setBypassMode(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable bypass mode
+  </ParamField>
+</ResponseField>
+
+### Panel & UI
+
+<ResponseField name="hasToggledPanel" type="boolean">
+  Check whether the player has their panel toggled.
+  
+  ```java
+  boolean toggled = superiorPlayer.hasToggledPanel();
+  ```
+</ResponseField>
+
+<ResponseField name="setToggledPanel" type="void">
+  Set whether the player has their panel toggled.
+  
+  ```java
+  superiorPlayer.setToggledPanel(true);
+  ```
+  
+  <ParamField path="toggledPanel" type="boolean" required>
+    true to toggle panel on
+  </ParamField>
+</ResponseField>
+
+### Island Fly
+
+<ResponseField name="hasIslandFlyEnabled" type="boolean">
+  Check whether the player has island flying enabled.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasIslandFlyEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleIslandFly" type="void">
+  Toggle flying mode for the player.
+  
+  ```java
+  superiorPlayer.toggleIslandFly();
+  ```
+</ResponseField>
+
+<ResponseField name="setIslandFly" type="void">
+  Set whether the player has flying enabled.
+  
+  ```java
+  superiorPlayer.setIslandFly(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable flying
+  </ParamField>
+</ResponseField>
+
+### Admin Spy
+
+<ResponseField name="hasAdminSpyEnabled" type="boolean">
+  Check whether the player has admin spy mode enabled.
+  
+  ```java
+  boolean enabled = superiorPlayer.hasAdminSpyEnabled();
+  ```
+</ResponseField>
+
+<ResponseField name="toggleAdminSpy" type="void">
+  Toggle admin spy mode for the player.
+  
+  ```java
+  superiorPlayer.toggleAdminSpy();
+  ```
+</ResponseField>
+
+<ResponseField name="setAdminSpy" type="void">
+  Set whether the player has admin spy mode enabled.
+  
+  ```java
+  superiorPlayer.setAdminSpy(true);
+  ```
+  
+  <ParamField path="enabled" type="boolean" required>
+    true to enable admin spy mode
+  </ParamField>
+</ResponseField>
+
+### Border Color
+
+<ResponseField name="getBorderColor" type="BorderColor">
+  Get the border color preference of the player.
+  
+  ```java
+  BorderColor color = superiorPlayer.getBorderColor();
+  ```
+</ResponseField>
+
+<ResponseField name="setBorderColor" type="void">
+  Set the border color for the player.
+  
+  ```java
+  superiorPlayer.setBorderColor(BorderColor.BLUE);
+  ```
+  
+  <ParamField path="borderColor" type="BorderColor" required>
+    The border color to set
+  </ParamField>
+</ResponseField>
+
+## Schematic Methods
+
+<ResponseField name="getSchematicPos1" type="BlockPosition">
+  Get the first schematic position of the player. May be `null`.
+  
+  ```java
+  BlockPosition pos1 = superiorPlayer.getSchematicPos1();
+  ```
+</ResponseField>
+
+<ResponseField name="setSchematicPos1" type="void">
+  Set the first schematic position of the player.
+  
+  ```java
+  Block block = ...;
+  superiorPlayer.setSchematicPos1(block);
+  ```
+  
+  <ParamField path="block" type="Block">
+    The block to change the position to (can be null)
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="getSchematicPos2" type="BlockPosition">
+  Get the second schematic position of the player. May be `null`.
+  
+  ```java
+  BlockPosition pos2 = superiorPlayer.getSchematicPos2();
+  ```
+</ResponseField>
+
+<ResponseField name="setSchematicPos2" type="void">
+  Set the second schematic position of the player.
+  
+  ```java
+  Block block = ...;
+  superiorPlayer.setSchematicPos2(block);
+  ```
+  
+  <ParamField path="block" type="Block">
+    The block to change the position to (can be null)
+  </ParamField>
+</ResponseField>
+
+## Player Status
+
+<ResponseField name="setPlayerStatus" type="void">
+  Set a status flag for the player.
+  
+  ```java
+  superiorPlayer.setPlayerStatus(PlayerStatus.PVP_IMMUNED);
+  ```
+  
+  <ParamField path="playerStatus" type="PlayerStatus" required>
+    The status to set
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="removePlayerStatus" type="void">
+  Remove a status flag from the player.
+  
+  ```java
+  superiorPlayer.removePlayerStatus(PlayerStatus.PVP_IMMUNED);
+  ```
+  
+  <ParamField path="playerStatus" type="PlayerStatus" required>
+    The status to remove
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="hasPlayerStatus" type="boolean">
+  Check if the player has a specific status.
+  
+  ```java
+  if (superiorPlayer.hasPlayerStatus(PlayerStatus.PVP_IMMUNED)) {
+      // Player is immune to PvP
+  }
+  ```
+  
+  <ParamField path="playerStatus" type="PlayerStatus" required>
+    The status to check
+  </ParamField>
+</ResponseField>
+
+### Available Player Statuses
+
+- **PVP_IMMUNED** - The player is immune to PvP and cannot be damaged by other players
+- **PORTALS_IMMUNED** - The player cannot be teleported by portals
+- **FALL_DAMAGE_IMMUNED** - The player cannot take fall damage
+- **LEAVING_ISLAND** - The player recently left an island
+- **VOID_TELEPORT** - The player is being teleported by void-teleport
+
+## Teleport Task
+
+<ResponseField name="getTeleportTask" type="BukkitTask">
+  Get the current active teleport task of the player. Returns `null` if no teleport is in progress.
+  
+  ```java
+  BukkitTask task = superiorPlayer.getTeleportTask();
+  if (task != null) {
+      // Teleport in progress
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="setTeleportTask" type="void">
+  Set a teleportation task for the player. Used for warmups and delayed teleports.
+  
+  ```java
+  BukkitTask task = ...;
+  superiorPlayer.setTeleportTask(task);
+  ```
+  
+  <ParamField path="teleportTask" type="BukkitTask">
+    The teleport task to set (can be null to clear)
+  </ParamField>
+</ResponseField>
+
+## Utility Methods
+
+<ResponseField name="merge" type="void">
+  Merge another player's data into this player object.
+  
+  ```java
+  superiorPlayer.merge(otherPlayer);
+  ```
+  
+  <ParamField path="otherPlayer" type="SuperiorPlayer" required>
+    The player to merge data from
+  </ParamField>
+</ResponseField>
+
+## Builder Interface
+
+The `SuperiorPlayer.Builder` interface allows you to create player objects with predefined values.
+
+```java
+SuperiorPlayer.Builder builder = SuperiorPlayer.newBuilder();
+```
+
+### Builder Methods
+
+<ResponseField name="setUniqueId" type="Builder">
+  Set the UUID for the player. **Required** before calling `build()`.
+  
+  <ParamField path="uuid" type="UUID" required>
+    The player's UUID
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setName" type="Builder">
+  Set the player's name.
+  
+  <ParamField path="name" type="String" required>
+    The player's name
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setPlayerRole" type="Builder">
+  Set the player's role.
+  
+  <ParamField path="playerRole" type="PlayerRole" required>
+    The role to assign
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setDisbands" type="Builder">
+  Set the number of disbands.
+  
+  <ParamField path="disbands" type="int" required>
+    The disband count
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setLocale" type="Builder">
+  Set the player's locale.
+  
+  <ParamField path="locale" type="Locale" required>
+    The locale to set
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setTextureValue" type="Builder">
+  Set the player's skin texture value.
+  
+  <ParamField path="textureValue" type="String" required>
+    The texture value
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setLastTimeUpdated" type="Builder">
+  Set the last time the player was updated.
+  
+  <ParamField path="lastTimeUpdated" type="long" required>
+    The time in milliseconds
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setToggledPanel" type="Builder">
+  Set whether the panel is toggled.
+  
+  <ParamField path="toggledPanel" type="boolean" required>
+    Panel toggle state
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setIslandFly" type="Builder">
+  Set whether island fly is enabled.
+  
+  <ParamField path="islandFly" type="boolean" required>
+    Island fly state
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setBorderColor" type="Builder">
+  Set the border color.
+  
+  <ParamField path="borderColor" type="BorderColor" required>
+    The border color
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setWorldBorderEnabled" type="Builder">
+  Set whether world border is enabled.
+  
+  <ParamField path="worldBorderEnabled" type="boolean" required>
+    World border state
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setCompletedMission" type="Builder">
+  Set a completed mission with its finish count.
+  
+  <ParamField path="mission" type="Mission<?>" required>
+    The mission
+  </ParamField>
+  
+  <ParamField path="finishCount" type="int" required>
+    Number of times completed
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="setPersistentData" type="Builder">
+  Set persistent data for the player.
+  
+  <ParamField path="persistentData" type="byte[]" required>
+    The persistent data
+  </ParamField>
+</ResponseField>
+
+<ResponseField name="build" type="SuperiorPlayer">
+  Build and create the SuperiorPlayer object. The UUID must be set before calling this method.
+  
+  ```java
+  SuperiorPlayer player = builder
+      .setUniqueId(uuid)
+      .setName("PlayerName")
+      .build();
+  ```
+</ResponseField>
+
+## Related Interfaces
+
+- **PlayerCache** - `/home/daytona/workspace/source/API/src/main/java/com/bgsoftware/superiorskyblock/api/player/cache/PlayerCache.java:1`
+- **PlayerRole** - See [PlayerRole System](/api/player/player-roles)
+- **PlayerStatus** - `/home/daytona/workspace/source/API/src/main/java/com/bgsoftware/superiorskyblock/api/player/PlayerStatus.java:1`
+- **BlockPosition** - `/home/daytona/workspace/source/API/src/main/java/com/bgsoftware/superiorskyblock/api/wrappers/BlockPosition.java:1`
