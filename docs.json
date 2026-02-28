@@ -117,9 +117,13 @@
             "pages": [
               "api/managers/block-values-manager",
               "api/managers/commands-manager",
+              "api/managers/factories-manager",
+              "api/managers/keys-manager",
               "api/managers/menus-manager",
               "api/managers/missions-manager",
               "api/managers/modules-manager",
+              "api/managers/providers-manager",
+              "api/managers/roles-manager",
               "api/managers/schematic-manager",
               "api/managers/stacked-blocks-manager",
               "api/managers/upgrades-manager"

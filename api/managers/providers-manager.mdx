@@ -1,0 +1,468 @@
+---
+title: ProvidersManager
+description: Manage custom providers for spawners, entities, economy, worlds, and more
+---
+
+The `ProvidersManager` allows you to integrate custom providers for various plugin functionalities including spawners, stacked blocks, entities, economy, worlds, and more.
+
+## Spawners Provider
+
+### getSpawnersProvider
+
+Get the currently used spawners-provider.
+
+```java
+SpawnersProvider getSpawnersProvider()
+```
+
+<ResponseField name="return" type="SpawnersProvider">
+  The current spawners provider instance.
+</ResponseField>
+
+### setSpawnersProvider
+
+Set custom spawners provider for the plugin.
+
+```java
+void setSpawnersProvider(SpawnersProvider spawnersProvider)
+```
+
+<ParamField path="spawnersProvider" type="SpawnersProvider">
+  The spawner provider to set.
+</ParamField>
+
+**Example:**
+```java
+ProvidersManager manager = plugin.getProvidersManager();
+manager.setSpawnersProvider(new CustomSpawnersProvider());
+```
+
+## Stacked Blocks Provider
+
+### getStackedBlocksProvider
+
+Get the currently used stacked-blocks provider.
+
+```java
+StackedBlocksProvider getStackedBlocksProvider()
+```
+
+<ResponseField name="return" type="StackedBlocksProvider">
+  The current stacked-blocks provider instance.
+</ResponseField>
+
+### setStackedBlocksProvider
+
+Set a custom stacked-blocks provider for the plugin.
+
+```java
+void setStackedBlocksProvider(StackedBlocksProvider stackedBlocksProvider)
+```
+
+<ParamField path="stackedBlocksProvider" type="StackedBlocksProvider">
+  The stacked-blocks provider to set.
+</ParamField>
+
+**Example:**
+```java
+manager.setStackedBlocksProvider(new CustomStackedBlocksProvider());
+```
+
+## Entities Providers
+
+### getEntitiesProviders
+
+Get the currently used stacked-entities providers.
+
+```java
+List<EntitiesProvider> getEntitiesProviders()
+```
+
+<ResponseField name="return" type="List<EntitiesProvider>">
+  List of all registered entities providers.
+</ResponseField>
+
+### addEntitiesProvider
+
+Add a custom entities provider for the plugin.
+
+```java
+void addEntitiesProvider(EntitiesProvider entitiesProvider)
+```
+
+<ParamField path="entitiesProvider" type="EntitiesProvider">
+  The entities provider to add.
+</ParamField>
+
+**Example:**
+```java
+manager.addEntitiesProvider(new CustomEntitiesProvider());
+```
+
+## Economy Provider
+
+### getEconomyProvider
+
+Get the currently used economy-provider.
+
+```java
+EconomyProvider getEconomyProvider()
+```
+
+<ResponseField name="return" type="EconomyProvider">
+  The current economy provider instance.
+</ResponseField>
+
+### setEconomyProvider
+
+Set custom economy provider for the plugin.
+
+```java
+void setEconomyProvider(EconomyProvider economyProvider)
+```
+
+<ParamField path="economyProvider" type="EconomyProvider">
+  The economy provider to set.
+</ParamField>
+
+**Example:**
+```java
+manager.setEconomyProvider(new CustomEconomyProvider());
+```
+
+## Bank Economy Provider
+
+### getBankEconomyProvider
+
+Get the currently used bank-economy provider.
+
+```java
+EconomyProvider getBankEconomyProvider()
+```
+
+<ResponseField name="return" type="EconomyProvider">
+  The current bank economy provider instance.
+</ResponseField>
+
+### setBankEconomyProvider
+
+Set custom economy provider for the island banks.
+
+```java
+void setBankEconomyProvider(EconomyProvider economyProvider)
+```
+
+<ParamField path="economyProvider" type="EconomyProvider">
+  The economy provider to set.
+</ParamField>
+
+**Example:**
+```java
+manager.setBankEconomyProvider(new CustomBankEconomyProvider());
+```
+
+## Worlds Provider
+
+### getWorldsProvider
+
+Get the currently used worlds-provider.
+
+```java
+WorldsProvider getWorldsProvider()
+```
+
+<ResponseField name="return" type="WorldsProvider">
+  The current worlds provider instance.
+</ResponseField>
+
+### setWorldsProvider
+
+Set a custom worlds provider for the plugin.
+
+```java
+void setWorldsProvider(WorldsProvider worldsProvider)
+```
+
+<ParamField path="worldsProvider" type="WorldsProvider">
+  The worlds provider to set.
+</ParamField>
+
+**Example:**
+```java
+manager.setWorldsProvider(new CustomWorldsProvider());
+```
+
+## Chunks Provider
+
+### getChunksProvider
+
+Get the currently used chunks-provider.
+
+```java
+ChunksProvider getChunksProvider()
+```
+
+<ResponseField name="return" type="ChunksProvider">
+  The current chunks provider instance.
+</ResponseField>
+
+### setChunksProvider
+
+Set a custom chunks provider for the plugin.
+
+```java
+void setChunksProvider(ChunksProvider chunksProvider)
+```
+
+<ParamField path="chunksProvider" type="ChunksProvider">
+  The chunks provider to set.
+</ParamField>
+
+**Example:**
+```java
+manager.setChunksProvider(new CustomChunksProvider());
+```
+
+## AFK Providers
+
+### getAFKProviders
+
+Get the currently used afk providers.
+
+```java
+List<AFKProvider> getAFKProviders()
+```
+
+<ResponseField name="return" type="List<AFKProvider>">
+  List of all registered AFK providers.
+</ResponseField>
+
+### addAFKProvider
+
+Add AFK Provider to the plugin.
+
+```java
+void addAFKProvider(AFKProvider afkProvider)
+```
+
+<ParamField path="afkProvider" type="AFKProvider">
+  The afk-provider to add.
+</ParamField>
+
+**Example:**
+```java
+manager.addAFKProvider(new CustomAFKProvider());
+```
+
+## Menus Provider
+
+### getMenusProvider
+
+Get the currently used menus-provider.
+
+```java
+MenusProvider getMenusProvider()
+```
+
+<ResponseField name="return" type="MenusProvider">
+  The current menus provider instance.
+</ResponseField>
+
+### setMenusProvider
+
+Set a new menus-provider to the plugin.
+
+```java
+void setMenusProvider(MenusProvider menuProvider)
+```
+
+<ParamField path="menuProvider" type="MenusProvider">
+  The new menus-provider to use.
+</ParamField>
+
+**Example:**
+```java
+manager.setMenusProvider(new CustomMenusProvider());
+```
+
+## Permissions Provider
+
+### getPermissionsProvider
+
+Get the currently used permissions-provider.
+
+```java
+PermissionsProvider getPermissionsProvider()
+```
+
+<ResponseField name="return" type="PermissionsProvider">
+  The current permissions provider instance.
+</ResponseField>
+
+### setPermissionsProvider
+
+Set a new permissions-provider to the plugin.
+
+```java
+void setPermissionsProvider(PermissionsProvider permissionsProvider)
+```
+
+<ParamField path="permissionsProvider" type="PermissionsProvider">
+  The new permissions-provider to use.
+</ParamField>
+
+**Example:**
+```java
+manager.setPermissionsProvider(new CustomPermissionsProvider());
+```
+
+## Prices Provider
+
+### getPricesProvider
+
+Get the currently used prices-provider.
+
+```java
+PricesProvider getPricesProvider()
+```
+
+<ResponseField name="return" type="PricesProvider">
+  The current prices provider instance.
+</ResponseField>
+
+### setPricesProvider
+
+Set a new prices-provider to the plugin.
+
+```java
+void setPricesProvider(PricesProvider pricesProvider)
+```
+
+<ParamField path="pricesProvider" type="PricesProvider">
+  The new prices-provider to use.
+</ParamField>
+
+**Example:**
+```java
+manager.setPricesProvider(new CustomPricesProvider());
+```
+
+## Vanish Provider
+
+### getVanishProvider
+
+Get the currently used vanish-provider.
+
+```java
+VanishProvider getVanishProvider()
+```
+
+<ResponseField name="return" type="VanishProvider">
+  The current vanish provider instance.
+</ResponseField>
+
+### setVanishProvider
+
+Set a new vanish-provider to the plugin.
+
+```java
+void setVanishProvider(VanishProvider vanishProvider)
+```
+
+<ParamField path="vanishProvider" type="VanishProvider">
+  The new vanish-provider to use.
+</ParamField>
+
+**Example:**
+```java
+manager.setVanishProvider(new CustomVanishProvider());
+```
+
+## Listener Registration
+
+### registerSkinsListener
+
+Register a new skins listener.
+
+```java
+void registerSkinsListener(ISkinsListener skinsListener)
+```
+
+<ParamField path="skinsListener" type="ISkinsListener">
+  The new skins listener to register.
+</ParamField>
+
+**Example:**
+```java
+manager.registerSkinsListener(new CustomSkinsListener());
+```
+
+### unregisterSkinsListener
+
+Unregister a skins listener.
+
+```java
+void unregisterSkinsListener(ISkinsListener skinsListener)
+```
+
+<ParamField path="skinsListener" type="ISkinsListener">
+  The skins listener to unregister.
+</ParamField>
+
+### registerStackedBlocksListener
+
+Register a new stacked-blocks listener.
+
+```java
+void registerStackedBlocksListener(IStackedBlocksListener stackedBlocksListener)
+```
+
+<ParamField path="stackedBlocksListener" type="IStackedBlocksListener">
+  The new stacked-blocks listener to register.
+</ParamField>
+
+**Example:**
+```java
+manager.registerStackedBlocksListener(new CustomStackedBlocksListener());
+```
+
+### unregisterStackedBlocksListener
+
+Unregister a stacked-blocks listener.
+
+```java
+void unregisterStackedBlocksListener(IStackedBlocksListener stackedBlocksListener)
+```
+
+<ParamField path="stackedBlocksListener" type="IStackedBlocksListener">
+  The stacked-blocks listener to unregister.
+</ParamField>
+
+### registerWorldsListener
+
+Register a new worlds listener.
+
+```java
+void registerWorldsListener(IWorldsListener worldsListener)
+```
+
+<ParamField path="worldsListener" type="IWorldsListener">
+  The new worlds listener to register.
+</ParamField>
+
+**Example:**
+```java
+manager.registerWorldsListener(new CustomWorldsListener());
+```
+
+### unregisterWorldsListener
+
+Unregister a worlds listener.
+
+```java
+void unregisterWorldsListener(IWorldsListener worldsListener)
+```
+
+<ParamField path="worldsListener" type="IWorldsListener">
+  The worlds listener to unregister.
+</ParamField>

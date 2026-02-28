@@ -1,0 +1,414 @@
+---
+title: KeysManager
+description: Manage and create keys for entities, blocks, materials, and items
+---
+
+The `KeysManager` provides methods to create and manage keys that represent entities, blocks, materials, and items in a consistent way across the plugin.
+
+## Entity Keys
+
+### getKey (EntityType)
+
+Get the key of an entity type.
+
+```java
+Key getKey(EntityType entityType)
+```
+
+<ParamField path="entityType" type="EntityType">
+  The entity type to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the entity type.
+</ResponseField>
+
+**Example:**
+```java
+KeysManager manager = plugin.getKeysManager();
+Key zombieKey = manager.getKey(EntityType.ZOMBIE);
+```
+
+### getEntityTypeKey
+
+Get the key of an entity type by name.
+
+```java
+Key getEntityTypeKey(String entityTypeName)
+```
+
+<ParamField path="entityTypeName" type="String">
+  The name of the entity type to create key for.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the entity type.
+</ResponseField>
+
+**Example:**
+```java
+Key zombieKey = manager.getEntityTypeKey("ZOMBIE");
+```
+
+### getKey (Entity)
+
+Get the key of an entity.
+
+```java
+Key getKey(Entity entity)
+```
+
+<ParamField path="entity" type="Entity">
+  The entity to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the entity.
+</ResponseField>
+
+**Example:**
+```java
+Key entityKey = manager.getKey(spawnedEntity);
+```
+
+## Block Keys
+
+### getKey (Block)
+
+Get the key of a block.
+
+```java
+Key getKey(Block block)
+```
+
+<ParamField path="block" type="Block">
+  The block to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the block.
+</ResponseField>
+
+**Example:**
+```java
+Block block = player.getTargetBlock(null, 5);
+Key blockKey = manager.getKey(block);
+```
+
+### getKey (BlockState)
+
+Get the key of a block-state.
+
+```java
+Key getKey(BlockState blockState)
+```
+
+<ParamField path="blockState" type="BlockState">
+  The block-state to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the block state.
+</ResponseField>
+
+## Item Keys
+
+### getKey (ItemStack)
+
+Get the key of an item-stack.
+
+```java
+Key getKey(ItemStack itemStack)
+```
+
+<ParamField path="itemStack" type="ItemStack">
+  The item-stack to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the item stack.
+</ResponseField>
+
+**Example:**
+```java
+ItemStack item = player.getInventory().getItemInMainHand();
+Key itemKey = manager.getKey(item);
+```
+
+## Material Keys
+
+### getKey (Material with data)
+
+Get the key of a material and data.
+
+```java
+Key getKey(Material material, short data)
+```
+
+<ParamField path="material" type="Material">
+  The material to check.
+</ParamField>
+
+<ParamField path="data" type="short">
+  The data to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the material with data.
+</ResponseField>
+
+**Example:**
+```java
+Key woolKey = manager.getKey(Material.WOOL, (short) 14);
+```
+
+### getKey (Material)
+
+Get the key of a material.
+
+```java
+Key getKey(Material material)
+```
+
+<ParamField path="material" type="Material">
+  The material to create key for.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the material.
+</ResponseField>
+
+**Example:**
+```java
+Key diamondKey = manager.getKey(Material.DIAMOND);
+```
+
+### getMaterialAndDataKey
+
+Get the key of a material and data, split by ':' (optionally).
+
+```java
+Key getMaterialAndDataKey(String type)
+```
+
+<ParamField path="type" type="String">
+  The combined material-data pair to create key for.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the material and data.
+</ResponseField>
+
+**Example:**
+```java
+Key woolKey = manager.getMaterialAndDataKey("WOOL:14");
+Key stoneKey = manager.getMaterialAndDataKey("STONE");
+```
+
+## Spawner Keys
+
+### getSpawnerKey (EntityType)
+
+Get the key of a spawner block with specific entity type.
+
+```java
+Key getSpawnerKey(EntityType entityType)
+```
+
+<ParamField path="entityType" type="EntityType">
+  The entity type of the spawner to create key for.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the spawner.
+</ResponseField>
+
+**Example:**
+```java
+Key zombieSpawner = manager.getSpawnerKey(EntityType.ZOMBIE);
+```
+
+### getSpawnerKey (String)
+
+Get the key of a spawner block with specific entity type by name.
+
+```java
+Key getSpawnerKey(String entityTypeName)
+```
+
+<ParamField path="entityTypeName" type="String">
+  The name of the entity type of the spawner to create key for.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the spawner.
+</ResponseField>
+
+**Example:**
+```java
+Key zombieSpawner = manager.getSpawnerKey("ZOMBIE");
+```
+
+## String Keys
+
+### getKey (String)
+
+Get the key of a string.
+
+```java
+Key getKey(String key)
+```
+
+<ParamField path="key" type="String">
+  The string to check.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the string.
+</ResponseField>
+
+**Example:**
+```java
+Key customKey = manager.getKey("CUSTOM_KEY");
+```
+
+### getKey (global and sub key)
+
+Get the key of a global-key and a sub-key.
+
+```java
+Key getKey(String globalKey, String subKey)
+```
+
+<ParamField path="globalKey" type="String">
+  The global key.
+</ParamField>
+
+<ParamField path="subKey" type="String">
+  The sub key.
+</ParamField>
+
+<ResponseField name="return" type="Key">
+  The key representing the combined keys.
+</ResponseField>
+
+**Example:**
+```java
+Key spawnerKey = manager.getKey("SPAWNER", "ZOMBIE");
+```
+
+## Key Collections
+
+### createKeySet (empty)
+
+Create a new empty KeySet instance.
+
+```java
+KeySet createKeySet(Supplier<Set<String>> setCreator)
+```
+
+<ParamField path="setCreator" type="Supplier<Set<String>>">
+  The supplier to create the underlying set.
+</ParamField>
+
+<ResponseField name="return" type="KeySet">
+  A new empty KeySet instance.
+</ResponseField>
+
+**Example:**
+```java
+KeySet keySet = manager.createKeySet(HashSet::new);
+keySet.add(manager.getKey(Material.DIAMOND));
+keySet.add(manager.getKey(Material.EMERALD));
+```
+
+### createKeySet (from collection)
+
+Create a new KeySet instance from the given collection.
+
+```java
+KeySet createKeySet(Supplier<Set<String>> setCreator, Collection<Key> collection)
+```
+
+<ParamField path="setCreator" type="Supplier<Set<String>>">
+  The supplier to create the underlying set.
+</ParamField>
+
+<ParamField path="collection" type="Collection<Key>">
+  The collection to create KeySet from.
+</ParamField>
+
+<ResponseField name="return" type="KeySet">
+  A new KeySet instance containing the collection elements.
+</ResponseField>
+
+<Note>
+  If the provided collection is also a KeySet, the exact same instance of that set is returned. Otherwise, the returned KeySet is a copy of that collection.
+</Note>
+
+**Example:**
+```java
+List<Key> keys = Arrays.asList(
+    manager.getKey(Material.DIAMOND),
+    manager.getKey(Material.EMERALD)
+);
+KeySet keySet = manager.createKeySet(HashSet::new, keys);
+```
+
+## Key Maps
+
+### createKeyMap (empty)
+
+Create a new empty KeyMap instance.
+
+```java
+<V> KeyMap<V> createKeyMap(Supplier<Map<String, V>> mapCreator)
+```
+
+<ParamField path="mapCreator" type="Supplier<Map<String, V>>">
+  The supplier to create the underlying map.
+</ParamField>
+
+<ResponseField name="return" type="KeyMap<V>">
+  A new empty KeyMap instance.
+</ResponseField>
+
+**Example:**
+```java
+KeyMap<Integer> keyMap = manager.createKeyMap(HashMap::new);
+keyMap.put(manager.getKey(Material.DIAMOND), 64);
+keyMap.put(manager.getKey(Material.EMERALD), 32);
+```
+
+### createKeyMap (from map)
+
+Create a new KeyMap instance from the given map.
+
+```java
+<V> KeyMap<V> createKeyMap(Supplier<Map<String, V>> mapCreator, Map<Key, V> map)
+```
+
+<ParamField path="mapCreator" type="Supplier<Map<String, V>>">
+  The supplier to create the underlying map.
+</ParamField>
+
+<ParamField path="map" type="Map<Key, V>">
+  The map to create KeySet from.
+</ParamField>
+
+<ResponseField name="return" type="KeyMap<V>">
+  A new KeyMap instance containing the map elements.
+</ResponseField>
+
+<Note>
+  If the provided map is also a KeyMap, the exact same instance of the map is returned. Otherwise, the returned KeyMap is a copy of that map.
+</Note>
+
+**Example:**
+```java
+Map<Key, Integer> values = new HashMap<>();
+values.put(manager.getKey(Material.DIAMOND), 64);
+values.put(manager.getKey(Material.EMERALD), 32);
+
+KeyMap<Integer> keyMap = manager.createKeyMap(HashMap::new, values);
+```

@@ -1,0 +1,203 @@
+---
+title: RolesManager
+description: Manage and retrieve player roles for island hierarchies
+---
+
+The `RolesManager` provides methods to retrieve player roles by weight, ID, or name, and access special roles like default, leader, guest, and co-op roles.
+
+## Getting Roles
+
+### getPlayerRole (by weight)
+
+Get a player role by its weight.
+
+```java
+@Nullable
+PlayerRole getPlayerRole(int weight)
+```
+
+<ParamField path="weight" type="int">
+  The weight to check.
+</ParamField>
+
+<ResponseField name="return" type="PlayerRole">
+  The player role with that weight, or null if not found.
+</ResponseField>
+
+**Example:**
+```java
+RolesManager manager = plugin.getRolesManager();
+PlayerRole role = manager.getPlayerRole(0); // Get member role
+```
+
+### getPlayerRoleFromId
+
+Get a player role by its id.
+
+```java
+@Nullable
+PlayerRole getPlayerRoleFromId(int id)
+```
+
+<ParamField path="id" type="int">
+  The id to check.
+</ParamField>
+
+<ResponseField name="return" type="PlayerRole">
+  The player role with that id, or null if not found.
+</ResponseField>
+
+**Example:**
+```java
+PlayerRole role = manager.getPlayerRoleFromId(1);
+```
+
+### getPlayerRole (by name)
+
+Get a player role by its name.
+
+```java
+PlayerRole getPlayerRole(String name)
+```
+
+<ParamField path="name" type="String">
+  The name to check.
+</ParamField>
+
+<ResponseField name="return" type="PlayerRole">
+  The player role with that name.
+</ResponseField>
+
+<Warning>
+  If there's no role with that name, IllegalArgumentException will be thrown.
+</Warning>
+
+**Example:**
+```java
+PlayerRole memberRole = manager.getPlayerRole("Member");
+PlayerRole adminRole = manager.getPlayerRole("Admin");
+```
+
+## Special Roles
+
+### getDefaultRole
+
+Get the default role that players are assigned with when they join an island.
+
+```java
+PlayerRole getDefaultRole()
+```
+
+<ResponseField name="return" type="PlayerRole">
+  The default member role.
+</ResponseField>
+
+**Example:**
+```java
+PlayerRole defaultRole = manager.getDefaultRole();
+player.sendMessage("New members start as: " + defaultRole.getName());
+```
+
+### getLastRole
+
+Get the highest role in the ladder - the leader's role.
+
+```java
+PlayerRole getLastRole()
+```
+
+<ResponseField name="return" type="PlayerRole">
+  The leader role.
+</ResponseField>
+
+**Example:**
+```java
+PlayerRole leaderRole = manager.getLastRole();
+if (superiorPlayer.getPlayerRole() == leaderRole) {
+    player.sendMessage("You are the island leader!");
+}
+```
+
+### getGuestRole
+
+Get the guest's role.
+
+```java
+PlayerRole getGuestRole()
+```
+
+<ResponseField name="return" type="PlayerRole">
+  The guest role.
+</ResponseField>
+
+**Example:**
+```java
+PlayerRole guestRole = manager.getGuestRole();
+if (visitor.getPlayerRole() == guestRole) {
+    player.sendMessage("This player is visiting the island.");
+}
+```
+
+### getCoopRole
+
+Get the co-op's role.
+
+```java
+PlayerRole getCoopRole()
+```
+
+<ResponseField name="return" type="PlayerRole">
+  The co-op role.
+</ResponseField>
+
+**Example:**
+```java
+PlayerRole coopRole = manager.getCoopRole();
+if (superiorPlayer.getPlayerRole() == coopRole) {
+    player.sendMessage("This player has co-op permissions.");
+}
+```
+
+## Listing All Roles
+
+### getRoles
+
+Get a list of all the roles.
+
+```java
+List<PlayerRole> getRoles()
+```
+
+<ResponseField name="return" type="List<PlayerRole>">
+  List of all player roles.
+</ResponseField>
+
+**Example:**
+```java
+List<PlayerRole> allRoles = manager.getRoles();
+for (PlayerRole role : allRoles) {
+    player.sendMessage("Role: " + role.getName() + " (Weight: " + role.getWeight() + ")");
+}
+```
+
+## Role Comparison Example
+
+```java
+RolesManager rolesManager = plugin.getRolesManager();
+SuperiorPlayer player = plugin.getPlayersManager().getSuperiorPlayer(uuid);
+Island island = player.getIsland();
+
+if (island != null) {
+    PlayerRole playerRole = player.getPlayerRole();
+    PlayerRole leaderRole = rolesManager.getLastRole();
+    PlayerRole defaultRole = rolesManager.getDefaultRole();
+    
+    if (playerRole == leaderRole) {
+        player.sendMessage("You are the island leader!");
+    } else if (playerRole.isHigherThan(defaultRole)) {
+        player.sendMessage("You are a staff member.");
+    } else {
+        player.sendMessage("You are a regular member.");
+    }
+}
+```

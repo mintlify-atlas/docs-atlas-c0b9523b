@@ -1,0 +1,498 @@
+---
+title: FactoriesManager
+description: Manage and register custom factories for islands, players, banks, and create game objects
+---
+
+The `FactoriesManager` provides methods to register custom factory implementations and create various game objects like islands, players, positions, and transactions.
+
+## Factory Registration
+
+### registerIslandsFactory
+
+Register a custom islands factory.
+
+```java
+void registerIslandsFactory(@Nullable IslandsFactory islandsFactory)
+```
+
+<ParamField path="islandsFactory" type="IslandsFactory">
+  The new factory to set. If set to null, the default factory will be used.
+</ParamField>
+
+**Example:**
+```java
+FactoriesManager manager = plugin.getFactoriesManager();
+manager.registerIslandsFactory(new CustomIslandsFactory());
+```
+
+### getIslandsFactory
+
+Get the current islands factory.
+
+```java
+IslandsFactory getIslandsFactory()
+```
+
+<ResponseField name="return" type="IslandsFactory">
+  The current islands factory instance.
+</ResponseField>
+
+### registerPlayersFactory
+
+Register a custom players factory.
+
+```java
+void registerPlayersFactory(@Nullable PlayersFactory playersFactory)
+```
+
+<ParamField path="playersFactory" type="PlayersFactory">
+  The new factory to set. If set to null, the default factory will be used.
+</ParamField>
+
+### getPlayersFactory
+
+Get the current players factory.
+
+```java
+PlayersFactory getPlayersFactory()
+```
+
+<ResponseField name="return" type="PlayersFactory">
+  The current players factory instance.
+</ResponseField>
+
+### registerBanksFactory
+
+Register a custom banks factory.
+
+```java
+void registerBanksFactory(@Nullable BanksFactory banksFactory)
+```
+
+<ParamField path="banksFactory" type="BanksFactory">
+  The new factory to set. If set to null, the default factory will be used.
+</ParamField>
+
+### getBanksFactory
+
+Get the current banks factory.
+
+```java
+BanksFactory getBanksFactory()
+```
+
+<ResponseField name="return" type="BanksFactory">
+  The current banks factory instance.
+</ResponseField>
+
+### registerDatabaseBridgeFactory
+
+Register a custom database-bridge factory.
+
+```java
+void registerDatabaseBridgeFactory(@Nullable DatabaseBridgeFactory databaseBridgeFactory)
+```
+
+<ParamField path="databaseBridgeFactory" type="DatabaseBridgeFactory">
+  The new factory to set. If set to null, the default factory will be used.
+</ParamField>
+
+### getDatabaseBridgeFactory
+
+Get the database bridge factory.
+
+```java
+DatabaseBridgeFactory getDatabaseBridgeFactory()
+```
+
+<ResponseField name="return" type="DatabaseBridgeFactory">
+  The database bridge factory instance.
+</ResponseField>
+
+## Island Creation
+
+### createIsland
+
+Create a new Island object.
+
+<Warning>
+  This island is not saved into the database unless inserting it manually!
+</Warning>
+
+```java
+Island createIsland(@Nullable SuperiorPlayer owner, UUID uuid, Location center, String islandName, String schemName)
+```
+
+<ParamField path="owner" type="SuperiorPlayer">
+  The owner of the island.
+</ParamField>
+
+<ParamField path="uuid" type="UUID">
+  The uuid of the island.
+</ParamField>
+
+<ParamField path="center" type="Location">
+  The location of the island.
+</ParamField>
+
+<ParamField path="islandName" type="String">
+  The name of the island.
+</ParamField>
+
+<ParamField path="schemName" type="String">
+  The schematic used to create the island.
+</ParamField>
+
+<ResponseField name="return" type="Island">
+  The newly created island instance.
+</ResponseField>
+
+**Example:**
+```java
+FactoriesManager manager = plugin.getFactoriesManager();
+SuperiorPlayer player = plugin.getPlayersManager().getSuperiorPlayer(uuid);
+Location center = new Location(world, 0, 100, 0);
+
+Island island = manager.createIsland(
+    player,
+    UUID.randomUUID(),
+    center,
+    "MyIsland",
+    "default"
+);
+```
+
+### createIslandBuilder
+
+Create a new builder for an Island object.
+
+```java
+Island.Builder createIslandBuilder()
+```
+
+<ResponseField name="return" type="Island.Builder">
+  A new island builder instance.
+</ResponseField>
+
+**Example:**
+```java
+Island.Builder builder = manager.createIslandBuilder()
+    .setOwner(player)
+    .setUniqueId(UUID.randomUUID())
+    .setCenter(location)
+    .setName("MyIsland")
+    .setSchematicName("default");
+
+Island island = builder.build();
+```
+
+## Player Creation
+
+### createPlayer
+
+Create a new SuperiorPlayer object.
+
+<Warning>
+  This player is not saved into the database unless inserting it manually!
+</Warning>
+
+```java
+SuperiorPlayer createPlayer(UUID playerUUID)
+```
+
+<ParamField path="playerUUID" type="UUID">
+  The uuid of the player.
+</ParamField>
+
+<ResponseField name="return" type="SuperiorPlayer">
+  The newly created player instance.
+</ResponseField>
+
+### createPlayerBuilder
+
+Create a new builder for a SuperiorPlayer object.
+
+```java
+SuperiorPlayer.Builder createPlayerBuilder()
+```
+
+<ResponseField name="return" type="SuperiorPlayer.Builder">
+  A new player builder instance.
+</ResponseField>
+
+## Position Objects
+
+### createBlockOffset
+
+Create a BlockOffset object from given offsets.
+
+```java
+BlockOffset createBlockOffset(int offsetX, int offsetY, int offsetZ)
+```
+
+<ParamField path="offsetX" type="int">
+  The x-coords offset.
+</ParamField>
+
+<ParamField path="offsetY" type="int">
+  The y-coords offset.
+</ParamField>
+
+<ParamField path="offsetZ" type="int">
+  The z-coords offset.
+</ParamField>
+
+<ResponseField name="return" type="BlockOffset">
+  The created block offset.
+</ResponseField>
+
+**Example:**
+```java
+BlockOffset offset = manager.createBlockOffset(5, 10, -3);
+```
+
+### createBlockPosition (with coordinates)
+
+Create a BlockPosition object from given block coordinates.
+
+```java
+BlockPosition createBlockPosition(int blockX, int blockY, int blockZ)
+```
+
+<ParamField path="blockX" type="int">
+  The x-coords of the block.
+</ParamField>
+
+<ParamField path="blockY" type="int">
+  The y-coords of the block.
+</ParamField>
+
+<ParamField path="blockZ" type="int">
+  The z-coords of the block.
+</ParamField>
+
+<ResponseField name="return" type="BlockPosition">
+  The created block position.
+</ResponseField>
+
+### createBlockPosition (from Location)
+
+Create a BlockPosition object from a location.
+
+```java
+BlockPosition createBlockPosition(Location location)
+```
+
+<ParamField path="location" type="Location">
+  The location.
+</ParamField>
+
+<ResponseField name="return" type="BlockPosition">
+  The created block position.
+</ResponseField>
+
+**Example:**
+```java
+BlockPosition position = manager.createBlockPosition(player.getLocation());
+```
+
+### createWorldPosition (with coordinates)
+
+Create a WorldPosition object from given world coordinates.
+
+```java
+WorldPosition createWorldPosition(double x, double y, double z)
+```
+
+<ParamField path="x" type="double">
+  The x-coords of the position.
+</ParamField>
+
+<ParamField path="y" type="double">
+  The y-coords of the position.
+</ParamField>
+
+<ParamField path="z" type="double">
+  The z-coords of the position.
+</ParamField>
+
+<ResponseField name="return" type="WorldPosition">
+  The created world position.
+</ResponseField>
+
+### createWorldPosition (with rotation)
+
+Create a WorldPosition object from given world coordinates with rotation.
+
+```java
+WorldPosition createWorldPosition(double x, double y, double z, float yaw, float pitch)
+```
+
+<ParamField path="x" type="double">
+  The x-coords of the position.
+</ParamField>
+
+<ParamField path="y" type="double">
+  The y-coords of the position.
+</ParamField>
+
+<ParamField path="z" type="double">
+  The z-coords of the position.
+</ParamField>
+
+<ParamField path="yaw" type="float">
+  The yaw of the position.
+</ParamField>
+
+<ParamField path="pitch" type="float">
+  The pitch of the position.
+</ParamField>
+
+<ResponseField name="return" type="WorldPosition">
+  The created world position.
+</ResponseField>
+
+### createWorldPosition (from Location)
+
+Create a WorldPosition object from a location.
+
+```java
+WorldPosition createWorldPosition(Location location)
+```
+
+<ParamField path="location" type="Location">
+  The location.
+</ParamField>
+
+<ResponseField name="return" type="WorldPosition">
+  The created world position.
+</ResponseField>
+
+## Transaction Objects
+
+### createTransaction
+
+Create a new bank transaction.
+
+```java
+BankTransaction createTransaction(@Nullable UUID player, BankAction action, int position,
+                                  long time, String failureReason, BigDecimal amount)
+```
+
+<ParamField path="player" type="UUID">
+  The player that made the transaction. Can be null if console made it.
+</ParamField>
+
+<ParamField path="action" type="BankAction">
+  The transaction action.
+</ParamField>
+
+<ParamField path="position" type="int">
+  The position of the transaction.
+</ParamField>
+
+<ParamField path="time" type="long">
+  The time the transaction was made.
+</ParamField>
+
+<ParamField path="failureReason" type="String">
+  The reason of failure for this transaction, if exists. On successful transactions, empty string should be set.
+</ParamField>
+
+<ParamField path="amount" type="BigDecimal">
+  The amount of money that was transferred in this transaction.
+</ParamField>
+
+<ResponseField name="return" type="BankTransaction">
+  The created bank transaction.
+</ResponseField>
+
+**Example:**
+```java
+BankTransaction transaction = manager.createTransaction(
+    player.getUniqueId(),
+    BankAction.DEPOSIT,
+    0,
+    System.currentTimeMillis(),
+    "",
+    new BigDecimal("1000.00")
+);
+```
+
+## World and Sound Objects
+
+### createWorldInfo
+
+Create a new world info.
+
+```java
+WorldInfo createWorldInfo(String worldName, Dimension dimension)
+```
+
+<ParamField path="worldName" type="String">
+  The name of the world.
+</ParamField>
+
+<ParamField path="dimension" type="Dimension">
+  The dimension of the world.
+</ParamField>
+
+<ResponseField name="return" type="WorldInfo">
+  The created world info.
+</ResponseField>
+
+### createGameSound
+
+Create a new game sound instance.
+
+```java
+GameSound createGameSound(Sound sound, float volume, float pitch)
+```
+
+<ParamField path="sound" type="Sound">
+  The sound to play.
+</ParamField>
+
+<ParamField path="volume" type="float">
+  The volume to play the sound.
+</ParamField>
+
+<ParamField path="pitch" type="float">
+  The pitch to play the sound.
+</ParamField>
+
+<ResponseField name="return" type="GameSound">
+  The created game sound.
+</ResponseField>
+
+**Example:**
+```java
+GameSound sound = manager.createGameSound(Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+```
+
+## Schematic Options
+
+### createSchematicOptionsBuilder
+
+Create a new builder for a SchematicOptions object.
+
+```java
+SchematicOptions.Builder createSchematicOptionsBuilder(String schematicName)
+```
+
+<ParamField path="schematicName" type="String">
+  The name of the schematic to create.
+</ParamField>
+
+<ResponseField name="return" type="SchematicOptions.Builder">
+  A new schematic options builder.
+</ResponseField>
+
+**Example:**
+```java
+SchematicOptions.Builder builder = manager.createSchematicOptionsBuilder("default")
+    .setOffset(offset)
+    .setIgnoreAir(true);
+
+SchematicOptions options = builder.build();
+```
