@@ -1,0 +1,176 @@
+{
+  "projectType": "framework",
+  "projectName": "SuperiorSkyblock2",
+  "projectDescription": "The most optimized, feature-packed Skyblock plugin core for Minecraft servers.",
+  "theme": "aspen",
+  "primaryColor": "#1E88E5",
+  "lightColor": "#42A5F5",
+  "darkColor": "#1565C0",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/islands",
+              "concepts/players",
+              "concepts/upgrades",
+              "concepts/missions",
+              "concepts/modules"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/config",
+              "configuration/schematics",
+              "configuration/menus",
+              "configuration/permissions"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/island-management",
+              "features/island-bank",
+              "features/island-upgrades",
+              "features/missions-system",
+              "features/warps",
+              "features/roles-permissions",
+              "features/block-stacking",
+              "features/top-islands"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/placeholderapi",
+              "integrations/vault",
+              "integrations/worldedit"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "api/introduction",
+              "api/setup",
+              "api/basic-usage"
+            ]
+          },
+          {
+            "group": "Core API",
+            "pages": [
+              "api/superiorskyblock-api",
+              "api/grid-manager",
+              "api/players-manager",
+              "api/settings-manager"
+            ]
+          },
+          {
+            "group": "Island API",
+            "pages": [
+              "api/island/island",
+              "api/island/island-bank",
+              "api/island/island-permissions",
+              "api/island/island-upgrades",
+              "api/island/island-warps"
+            ]
+          },
+          {
+            "group": "Player API",
+            "pages": [
+              "api/player/superior-player",
+              "api/player/player-roles"
+            ]
+          },
+          {
+            "group": "Managers",
+            "pages": [
+              "api/managers/block-values-manager",
+              "api/managers/commands-manager",
+              "api/managers/menus-manager",
+              "api/managers/missions-manager",
+              "api/managers/modules-manager",
+              "api/managers/schematic-manager",
+              "api/managers/stacked-blocks-manager",
+              "api/managers/upgrades-manager"
+            ]
+          },
+          {
+            "group": "Events",
+            "pages": [
+              "api/events/overview",
+              "api/events/island-events",
+              "api/events/player-events",
+              "api/events/block-events"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "api/advanced/modules",
+              "api/advanced/custom-commands",
+              "api/advanced/database",
+              "api/advanced/algorithms"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Island creation and management system",
+    "Comprehensive player roles and permissions",
+    "Island upgrades and progression",
+    "Missions and challenges system",
+    "Island bank and economy",
+    "Block stacking and optimization",
+    "Top islands leaderboard",
+    "Warps and teleportation",
+    "Multi-world support",
+    "Extensive plugin hooks and integrations",
+    "Module system for extensibility",
+    "Rich developer API"
+  ],
+  "publicApiSurface": [
+    "SuperiorSkyblockAPI",
+    "GridManager",
+    "PlayersManager",
+    "Island",
+    "SuperiorPlayer",
+    "BlockValuesManager",
+    "CommandsManager",
+    "MenusManager",
+    "MissionsManager",
+    "ModulesManager",
+    "RolesManager",
+    "SchematicManager",
+    "StackedBlocksManager",
+    "UpgradesManager",
+    "IslandBank",
+    "IslandPermissions",
+    "IslandWarp",
+    "PlayerRole",
+    "Mission",
+    "PluginModule",
+    "Island Events (110+ event classes)",
+    "SuperiorCommand"
+  ]
+}
